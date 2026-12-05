@@ -1,0 +1,137 @@
+[
+  {
+    "id": "paracetamol",
+    "name": "Paracetamol",
+    "genericName": "Paracetamol (acetaminophen)",
+    "category": "bebas",
+    "forms": ["tablet 500 mg", "sirup"],
+    "indications": ["demam", "nyeri ringan"],
+    "symptomKeywords": ["demam", "panas", "sakit kepala", "nyeri", "pegal"],
+    "labelDose": "Dewasa: 500 mg tiap 4–6 jam bila perlu. Maksimal 4.000 mg/24 jam. Ikuti label kemasan.",
+    "warnings": [
+      "Jangan digabung dengan produk lain yang mengandung paracetamol.",
+      "Hindari alkohol.",
+      "Overdosis dapat merusak hati."
+    ],
+    "contraindications": ["Penyakit hati berat"],
+    "maxDurationDays": 3,
+    "source": "Label kemasan paracetamol generik (BPOM); verifikasi ulang dengan apoteker."
+  },
+  {
+    "id": "ibuprofen",
+    "name": "Ibuprofen",
+    "genericName": "Ibuprofen",
+    "category": "bebas",
+    "forms": ["tablet 200 mg", "tablet 400 mg"],
+    "indications": ["nyeri ringan", "demam", "nyeri haid"],
+    "symptomKeywords": ["nyeri", "demam", "nyeri haid", "nyeri otot", "pegal"],
+    "labelDose": "Dewasa: 200–400 mg tiap 4–6 jam setelah makan. Maksimal 1.200 mg/24 jam tanpa resep. Ikuti label.",
+    "warnings": [
+      "Dapat menyebabkan nyeri lambung.",
+      "Hindari saat dehidrasi berat.",
+      "Tidak untuk trimester ketiga kehamilan."
+    ],
+    "contraindications": ["Tukak lambung aktif", "Penyakit ginjal berat", "Alergi NSAID"],
+    "maxDurationDays": 3,
+    "source": "Label kemasan ibuprofen generik (BPOM); verifikasi ulang dengan apoteker."
+  },
+  {
+    "id": "oralit",
+    "name": "Oralit",
+    "genericName": "Oral rehydration salts",
+    "category": "bebas",
+    "forms": ["sachet"],
+    "indications": ["diare", "dehidrasi"],
+    "symptomKeywords": ["diare", "muntah", "dehidrasi", "lemas", "mencret"],
+    "labelDose": "Larutkan 1 sachet dalam 200 mL air minum. Minum sedikit-sedikit sesuai kebutuhan. Ikuti label.",
+    "warnings": ["Gunakan air matang.", "Jangan menambahkan gula berlebihan."],
+    "contraindications": ["Gagal ginjal berat tanpa pengawasan"],
+    "source": "Label kemasan oralit (BPOM); verifikasi ulang dengan apoteker."
+  },
+  {
+    "id": "antasida",
+    "name": "Antasida",
+    "genericName": "Aluminium hydroxide + magnesium hydroxide",
+    "category": "bebas",
+    "forms": ["tablet kunyah", "suspensi"],
+    "indications": ["maag", "nyeri lambung", "kembung"],
+    "symptomKeywords": ["maag", "perut perih", "kembung", "nyeri lambung", "heartburn"],
+    "labelDose": "Dewasa: 1–2 tablet kunyah 1 jam setelah makan dan sebelum tidur bila perlu. Ikuti label.",
+    "warnings": [
+      "Dapat mengganggu penyerapan obat lain; beri jarak sekitar 2 jam.",
+      "Bisa menyebabkan diare atau sembelit."
+    ],
+    "contraindications": ["Gagal ginjal berat"],
+    "maxDurationDays": 7,
+    "source": "Label kemasan antasida generik (BPOM); verifikasi ulang dengan apoteker."
+  },
+  {
+    "id": "cetirizine",
+    "name": "Cetirizine",
+    "genericName": "Cetirizine hydrochloride",
+    "category": "bebas_terbatas",
+    "forms": ["tablet 10 mg", "sirup"],
+    "indications": ["alergi", "gatal", "biduran"],
+    "symptomKeywords": ["alergi", "gatal", "bersin", "pilek", "biduran"],
+    "labelDose": "Dewasa dan anak ≥12 tahun: 10 mg sekali sehari. Ikuti label.",
+    "warnings": ["Dapat menyebabkan kantuk.", "Hindari alkohol.", "Hati-hati mengemudi."],
+    "contraindications": ["Alergi cetirizine", "Gagal ginjal berat"],
+    "source": "Label kemasan cetirizine (BPOM); verifikasi ulang dengan apoteker."
+  },
+  {
+    "id": "loratadine",
+    "name": "Loratadine",
+    "genericName": "Loratadine",
+    "category": "bebas_terbatas",
+    "forms": ["tablet 10 mg", "sirup"],
+    "indications": ["alergi", "gatal", "bersin"],
+    "symptomKeywords": ["alergi", "gatal", "bersin", "pilek"],
+    "labelDose": "Dewasa dan anak ≥12 tahun: 10 mg sekali sehari. Ikuti label.",
+    "warnings": ["Meski jarang, bisa menyebabkan kantuk.", "Konsultasi jika hamil atau menyusui."],
+    "contraindications": ["Alergi loratadine"],
+    "source": "Label kemasan loratadine (BPOM); verifikasi ulang dengan apoteker."
+  },
+  {
+    "id": "chlorpheniramine",
+    "name": "Chlorpheniramine",
+    "genericName": "Chlorpheniramine maleate",
+    "category": "bebas_terbatas",
+    "forms": ["tablet 4 mg"],
+    "indications": ["alergi", "pilek", "gatal"],
+    "symptomKeywords": ["alergi", "gatal", "bersin", "pilek"],
+    "labelDose": "Dewasa: 4 mg tiap 4–6 jam bila perlu. Maksimal 24 mg/24 jam. Ikuti label.",
+    "warnings": ["Menyebabkan kantuk kuat.", "Jangan mengemudi.", "Hindari alkohol."],
+    "contraindications": ["Glaukoma sudut sempit", "Retensi urin", "Bayi baru lahir"],
+    "source": "Label kemasan chlorpheniramine (BPOM); verifikasi ulang dengan apoteker."
+  },
+  {
+    "id": "povidone-iodine",
+    "name": "Povidone Iodine",
+    "genericName": "Povidone iodine",
+    "category": "bebas",
+    "forms": ["larutan 10%"],
+    "indications": ["antiseptik luka ringan"],
+    "symptomKeywords": ["luka", "lecet", "antiseptik", "gores"],
+    "labelDose": "Oleskan pada luka bersih sesuai petunjuk kemasan. Jangan ditelan.",
+    "warnings": ["Hanya untuk pemakaian luar.", "Hindari luka bakar luas.", "Hentikan jika terjadi iritasi."],
+    "contraindications": ["Alergi iodine", "Luka dalam atau besar"],
+    "source": "Label kemasan povidone iodine (BPOM); verifikasi ulang dengan apoteker."
+  },
+  {
+    "id": "dextromethorphan",
+    "name": "Dextromethorphan",
+    "genericName": "Dextromethorphan hydrobromide",
+    "category": "bebas_terbatas",
+    "forms": ["sirup"],
+    "indications": ["batuk kering"],
+    "symptomKeywords": ["batuk", "batuk kering"],
+    "labelDose": "Dewasa: 10–20 mg tiap 4–6 jam. Maksimal 120 mg/24 jam. Ikuti label.",
+    "warnings": [
+      "Bukan untuk batuk berdahak berat.",
+      "Jangan digabung dengan obat batuk lain.",
+      "Hati-hati pada riwayat penyalahgunaan."
+    ],
+    "contraindications": ["Anak di bawah 6 tahun", "Penggunaan MAOI dalam 14 hari terakhir"],
+    "source": "Label kemasan dextromethorphan (BPOM); verifikasi ulang dengan apoteker."
+  }
+]
