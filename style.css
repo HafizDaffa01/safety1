@@ -1,5 +1,5 @@
 /* Safety1 — clinical terang: putih bersih, merah khusus bahaya, biru untuk info. */
-:root{--bg:#F8FAFC;--panel:#FFFFFF;--line:#E2E8F0;--text:#0F172A;--muted:#475569;--red:#DC2626;--red-dark:#991B1B;--red-bg:#FEF2F2;--amber:#B45309;--amber-bg:#FFFBEB;--green:#15803D;--blue:#2563EB;--blue-hover:#1D4ED8;--red-hover:#B91C1C;--green-hover:#166534;--accent:#2563EB;--radius:14px}
+:root{--bg:#F1EFE9;--panel:#FCFBF8;--line:#E2DDD0;--text:#26313F;--muted:#55637A;--red:#DC2626;--red-dark:#991B1B;--red-bg:#F8ECEA;--amber:#B45309;--amber-bg:#FFFBEB;--green:#15803D;--blue:#2563EB;--blue-hover:#1D4ED8;--red-hover:#B91C1C;--green-hover:#166534;--accent:#2563EB;--radius:14px}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100dvh}
 body::before{content:"";display:block;height:4px;background:var(--red)}
@@ -67,13 +67,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .lat-progress{height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden;margin:10px 0}
 .lat-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:inherit;transition:width .35s ease}
 fieldset label{display:flex;gap:8px;align-items:center;min-height:44px}
-input[type=search],form label input{flex:1;min-width:200px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#F8FAFC;color:var(--text);padding:10px 12px;font:inherit}
+input[type=search],form label input{flex:1;min-width:200px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#EFEDE6;color:var(--text);padding:10px 12px;font:inherit}
 form label{display:block;margin:12px 0;font-weight:600}
 form label input{display:block;width:100%;margin-top:6px}
-pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:14px;white-space:pre-wrap;min-height:48px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:#26313F;color:#E2E8F0;border-radius:12px;padding:14px;white-space:pre-wrap;min-height:48px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
 .med-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 3px rgb(15 23 42/.06);padding:16px;margin:12px 0}
 .med-card h3{margin-bottom:2px}
-output{font:700 1.05rem ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--red);background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 10px}
+output{font:700 1.05rem ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--red);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2px 10px}
 #burnClock{font-size:1.8rem}
 footer{text-align:center;color:var(--muted);background:var(--panel);border-top:1px solid var(--line);padding:16px;margin-bottom:96px}
 footer p{margin:0}
