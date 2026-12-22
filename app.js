@@ -37,6 +37,32 @@ const WOUND = {
   bakar: ["Singkirkan sumber panas; lepas perhiasan sebelum bengkak (jika menempel, jangan paksa).", "Bilas dengan air bersih suhu ruang 20 menit — pakai timer di bawah.", "Jangan pakai es, odol, mentega, atau pasta apa pun.", "Tutup longgar dengan kain/kasa bersih lembap; jangan pecahkan lepuh.", "Hubungi 112 jika luka luas, di wajah/tangan, atau korban lemas."],
 };
 
+// Latihan skenario: kasus memakai ulang evaluateAsnt sebagai kunci jawaban.
+const LATIHAN_CASES = [
+  { id: "sadar", teks: "Temanmu jatuh dari tangga, sekarang duduk sadar dan menjawab dengan jelas.", level: "awas", breathing: null, action: "pantau" },
+  { id: "pingsan-napas-normal", teks: "Korban hanya bergerak saat kamu panggil pelan. Dadanya naik-turun teratur selama kamu amati 10 detik.", level: "suara", breathing: "normal", action: "recovery112" },
+  { id: "tidak-respon", teks: "Korban tidak bergerak saat dipanggil dan disentuh. Dadanya tidak naik-turun — napasnya tidak normal.", level: "tidak_respon", breathing: "abnormal", action: "cpr112" },
+];
+function urutanLatihan(rng = Math.random) {
+  const ids = LATIHAN_CASES.map((k) => k.id);
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  return ids;
+}
+function gradeLatihan(kasus, jawaban) {
+  if (!kasus || !LATIHAN_CASES.some((k) => k.id === kasus.id)) throw new Error("kasus tidak dikenal");
+  const ev = evaluateAsnt(kasus.level, kasus.breathing);
+  const tindakanBenar = ev.cpr ? "cpr112" : ev.recoveryPosition ? "recovery112" : "pantau";
+  const benar = {
+    level: jawaban.level === kasus.level,
+    napas: kasus.breathing === null ? null : jawaban.breathing === kasus.breathing,
+    tindakan: jawaban.action === tindakanBenar,
+  };
+  return { skor: Object.values(benar).filter(Boolean).length, maks: 2 + (kasus.breathing ? 1 : 0), benar, tindakanBenar };
+}
+
 // Validasi keluaran AI: buang selain bentuk persis ini (pengganti validasi server).
 function parseAssessment(text) {
   try {
@@ -47,7 +73,7 @@ function parseAssessment(text) {
   } catch { return null; }
 }
 
-if (typeof module !== "undefined") module.exports = { evaluateAsnt, formatKompak, detectRedFlag, MEDS, WOUND, parseAssessment };
+if (typeof module !== "undefined") module.exports = { evaluateAsnt, formatKompak, detectRedFlag, MEDS, WOUND, parseAssessment, LATIHAN_CASES, urutanLatihan, gradeLatihan };
 
 // ---------- DOM ----------
 if (typeof document !== "undefined") {
