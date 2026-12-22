@@ -121,12 +121,12 @@ if (typeof document !== "undefined") {
       const dot = $("#beatDot"); dot.classList.add("on"); setTimeout(() => dot.classList.remove("on"), 120);
     }
   };
-  const stopMetro = () => { clearInterval(timer); timer = null; $("#metronomeBtn").textContent = "▶ Mulai metronom"; if (ctx) ctx.suspend(); };
+  const stopMetro = () => { clearInterval(timer); timer = null; $("#metronomeBtn").textContent = "▶ Mulai metronom"; $("#rjpRing").classList.add("paused"); if (ctx) ctx.suspend(); };
   $("#metronomeBtn").addEventListener("click", () => {
     if (timer) return stopMetro();
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     ctx.resume(); nextTime = ctx.currentTime + .06; if (!beat) beat = 0;
-    timer = setInterval(scheduler, 25); $("#metronomeBtn").textContent = "⏸ Berhenti";
+    timer = setInterval(scheduler, 25); $("#metronomeBtn").textContent = "⏸ Berhenti"; $("#rjpRing").classList.remove("paused");
   });
   $("#metronomeReset").addEventListener("click", () => { stopMetro(); beat = 0; drawAt.length = 0; $("#beatCount").textContent = "0"; });
 
@@ -173,6 +173,7 @@ if (typeof document !== "undefined") {
     $("#latihanFeedback").textContent = "";
     $("#latihanBerikutnya").hidden = true;
     $$("#latihanLevels button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    $("#latihanProgressBar").style.width = `${(indeks / urutan.length) * 100}%`;
     renderSkor();
   };
   const mulaiLatihan = () => {
@@ -209,6 +210,7 @@ if (typeof document !== "undefined") {
     $("#latihanTindakan").hidden = true;
     $("#latihanBerikutnya").textContent = indeks === urutan.length - 1 ? "Lihat hasil" : "Kasus berikutnya";
     $("#latihanBerikutnya").hidden = false;
+    $("#latihanProgressBar").style.width = `${((indeks + 1) / urutan.length) * 100}%`;
     renderSkor();
   }));
   $("#latihanBerikutnya").addEventListener("click", () => {
