@@ -250,6 +250,4 @@ if (typeof document !== "undefined") {
   });
   $("#clearKompak").addEventListener("click", () => { form.reset(); localStorage.removeItem("kompak"); renderKompak(); $("#copyStatus").textContent = ""; });
 
-  // Service worker (butuh http(s), tidak jalan dari file://)
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

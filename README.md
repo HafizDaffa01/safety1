@@ -11,7 +11,6 @@ Versi ini sengaja simpel: **pure HTML/CSS/JS, tanpa framework dan tanpa build.**
 | `index.html` | Struktur halaman & tab (Triase, RJP, Luka, Obat, KOMPAK, Info) |
 | `style.css` | Styling, target sentuh besar, fokus yang terlihat |
 | `app.js` | Logika: triase ASNT, metronom 110 BPM (Web Audio lookahead), panduan luka, ObatPedia, KOMPAK |
-| `sw.js` | Service worker cache-first — P3K tetap jalan offline setelah kunjungan pertama |
 
 ## Menjalankan
 
@@ -20,7 +19,6 @@ python3 -m http.server 8000
 # buka http://localhost:8000
 ```
 
-Service worker butuh HTTP(S) — tidak aktif dari `file://`.
 
 ## Prinsip
 
