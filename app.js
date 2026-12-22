@@ -156,6 +156,72 @@ if (typeof document !== "undefined") {
   });
   $("#burnReset").addEventListener("click", () => { stopBurn(); burnLeft = 1200; renderBurn(); });
 
+  // Latihan skenario: state sesi di memori, penilaian dari gradeLatihan (logika murni).
+  const fmtDurasi = (ms) => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+  const labelTindakan = { pantau: "Pantau saja, tidak perlu 112 sekarang", recovery112: "Hubungi 112 + posisi pemulihan", cpr112: "Hubungi 112 + mulai RJP 110 BPM" };
+  let urutan = [], indeks = 0, skor = 0, maks = 0, mulaiPada = 0, timerId = null;
+  let jawaban = { level: null, breathing: null, action: null };
+  const kasusAktif = () => LATIHAN_CASES.find((k) => k.id === urutan[indeks]);
+  const renderSkor = () => { $("#latihanSkor").textContent = `Skor: ${skor}/${maks}`; };
+  const tampilKasus = () => {
+    jawaban = { level: null, breathing: null, action: null };
+    $("#latihanJudul").textContent = `Kasus ${indeks + 1} dari ${urutan.length}`;
+    $("#latihanTeks").textContent = kasusAktif().teks;
+    $("#latihanLevels").hidden = false;
+    $("#latihanNapas").hidden = true;
+    $("#latihanTindakan").hidden = true;
+    $("#latihanFeedback").textContent = "";
+    $("#latihanBerikutnya").hidden = true;
+    $$("#latihanLevels button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    renderSkor();
+  };
+  const mulaiLatihan = () => {
+    urutan = urutanLatihan(); indeks = 0; skor = 0; maks = 0; mulaiPada = Date.now();
+    $("#latihanStart").hidden = true;
+    $("#latihanHasil").hidden = true;
+    $("#latihanBox").hidden = false;
+    clearInterval(timerId);
+    $("#latihanTimer").textContent = "00:00";
+    timerId = setInterval(() => { $("#latihanTimer").textContent = fmtDurasi(Date.now() - mulaiPada); }, 500);
+    tampilKasus();
+  };
+  $("#latihanStart").addEventListener("click", mulaiLatihan);
+  $("#latihanUlang").addEventListener("click", mulaiLatihan);
+  $$("#latihanLevels button").forEach((b) => b.addEventListener("click", () => {
+    $$("#latihanLevels button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    jawaban.level = b.dataset.level;
+    if (b.dataset.level === "awas") { jawaban.breathing = null; $("#latihanNapas").hidden = true; $("#latihanTindakan").hidden = false; }
+    else { $("#latihanTindakan").hidden = true; $("#latihanNapas").hidden = false; }
+  }));
+  const pilihNapas = (v) => () => { jawaban.breathing = v; $("#latihanNapas").hidden = true; $("#latihanTindakan").hidden = false; };
+  $("#latihanNapasNormal").addEventListener("click", pilihNapas("normal"));
+  $("#latihanNapasAbnormal").addEventListener("click", pilihNapas("abnormal"));
+  $$("#latihanTindakan button").forEach((b) => b.addEventListener("click", () => {
+    jawaban.action = b.dataset.action;
+    const g = gradeLatihan(kasusAktif(), jawaban);
+    skor += g.skor; maks += g.maks;
+    const kata = (ok) => (ok ? "Benar" : "Kurang tepat");
+    let teks = `Level ASNT: ${kata(g.benar.level)}.`;
+    if (g.benar.napas !== null) teks += ` Napas: ${kata(g.benar.napas)}.`;
+    teks += ` Tindakan: ${kata(g.benar.tindakan)} — tindakan yang benar: ${labelTindakan[g.tindakanBenar]}. Skor kasus ini ${g.skor}/${g.maks}.`;
+    $("#latihanFeedback").textContent = teks;
+    $("#latihanLevels").hidden = true;
+    $("#latihanTindakan").hidden = true;
+    $("#latihanBerikutnya").textContent = indeks === urutan.length - 1 ? "Lihat hasil" : "Kasus berikutnya";
+    $("#latihanBerikutnya").hidden = false;
+    renderSkor();
+  }));
+  $("#latihanBerikutnya").addEventListener("click", () => {
+    if (indeks < urutan.length - 1) { indeks++; tampilKasus(); }
+    else {
+      clearInterval(timerId); timerId = null;
+      $("#latihanBox").hidden = true;
+      $("#latihanHasil").hidden = false;
+      $("#latihanRingkasan").textContent = `Skor akhir ${skor}/${maks} dalam waktu ${fmtDurasi(Date.now() - mulaiPada)}. Ulangi latihan untuk mengacak urutan kasusnya.`;
+      $("#latihanStart").hidden = false;
+    }
+  });
+
   // ObatPedia: red flag mengunci hasil
   $("#medForm").addEventListener("submit", (e) => {
     e.preventDefault();

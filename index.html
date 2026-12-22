@@ -26,6 +26,7 @@
 <nav class="tabs" aria-label="Modul Safety1">
   <button type="button" data-tab="triase" aria-pressed="true">Triase</button>
   <button type="button" data-tab="rjp" aria-pressed="false">RJP</button>
+  <button type="button" data-tab="latihan" aria-pressed="false">Latihan</button>
   <button type="button" data-tab="luka" aria-pressed="false">Luka</button>
   <button type="button" data-tab="obat" aria-pressed="false">Obat</button>
   <button type="button" data-tab="kompak" aria-pressed="false">KOMPAK</button>
@@ -85,6 +86,49 @@
       <li>Letakkan tumit tangan di tengah dada. Tekan ±5–6 cm, ikuti 110 BPM.</li>
       <li>Lepas penuh tiap kompresi; jangan berhenti lama-lama.</li>
     </ol>
+  </section>
+
+  <!-- LATIHAN -->
+  <section data-panel="latihan" aria-labelledby="h-latihan" hidden>
+    <h2 id="h-latihan">Latihan Skenario</h2>
+    <p class="sub">Tiga kasus latihan tanpa jaringan. Pilih respons korban, cek napas bila diminta, lalu pilih tindakanmu.</p>
+    <button type="button" id="latihanStart" class="danger-btn big">▶ Mulai latihan</button>
+
+    <div id="latihanBox" class="box" hidden>
+      <h3 id="latihanJudul">Kasus 1 dari 3</h3>
+      <p id="latihanTeks"></p>
+      <p><output id="latihanTimer" aria-label="Waktu latihan">00:00</output> · <output id="latihanSkor">Skor: 0/0</output></p>
+      <div class="grid2" id="latihanLevels" role="group" aria-label="Respons korban">
+        <button type="button" data-level="awas" aria-pressed="false"><strong>Awas</strong><small>Sadar dan responsif</small></button>
+        <button type="button" data-level="suara" aria-pressed="false"><strong>Suara</strong><small>Merespons suara</small></button>
+        <button type="button" data-level="nyeri" aria-pressed="false"><strong>Nyeri</strong><small>Hanya merespons nyeri</small></button>
+        <button type="button" data-level="tidak_respon" aria-pressed="false"><strong>Tidak Respon</strong><small>Tidak merespons sama sekali</small></button>
+      </div>
+      <div id="latihanNapas" class="box warn" hidden>
+        <h3>Cek napas korban</h3>
+        <p class="sub">Amati dada selama 10 detik. Jika ragu, anggap napas tidak normal.</p>
+        <div class="grid2">
+          <button type="button" id="latihanNapasNormal" class="ok-btn">Napas normal</button>
+          <button type="button" id="latihanNapasAbnormal" class="danger-btn">Tidak bernapas normal / ragu</button>
+        </div>
+      </div>
+      <div id="latihanTindakan" class="box" hidden>
+        <h3>Tindakan yang kamu pilih</h3>
+        <div class="grid2">
+          <button type="button" class="pick" data-action="pantau"><strong>Pantau saja, tidak perlu 112 sekarang</strong></button>
+          <button type="button" class="pick" data-action="recovery112"><strong>Hubungi 112 + posisi pemulihan</strong></button>
+          <button type="button" class="pick" data-action="cpr112"><strong>Hubungi 112 + mulai RJP 110 BPM</strong></button>
+        </div>
+      </div>
+      <p id="latihanFeedback" aria-live="polite"></p>
+      <button type="button" id="latihanBerikutnya" class="primary-btn" hidden>Kasus berikutnya</button>
+    </div>
+
+    <div id="latihanHasil" class="box" hidden>
+      <h3>Hasil latihan</h3>
+      <p id="latihanRingkasan" aria-live="polite"></p>
+      <button type="button" id="latihanUlang" class="primary-btn">↺ Ulangi latihan</button>
+    </div>
   </section>
 
   <!-- LUKA -->
