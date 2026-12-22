@@ -78,11 +78,11 @@ output{font:700 1.05rem ui-monospace,SFMono-Regular,Menlo,monospace;font-variant
 footer{text-align:center;color:var(--muted);background:var(--panel);border-top:1px solid var(--line);padding:16px;margin-bottom:96px}
 footer p{margin:0}
 @media(min-width:480px){
-body{background:radial-gradient(900px 520px at 12% -10%,rgb(220 38 38/.22),transparent 60%),radial-gradient(900px 620px at 92% 112%,rgb(37 99 235/.28),transparent 60%),linear-gradient(160deg,#0B1220,#1E293B)}
+body{background:radial-gradient(900px 520px at 12% -10%,rgb(220 38 38/.22),transparent 60%),radial-gradient(900px 620px at 92% 112%,rgb(37 99 235/.28),transparent 60%),linear-gradient(160deg,#0B1220,#1E293B);height:100dvh;overflow:hidden}
 body::before{display:none}
-.topbar{width:430px;margin-top:16px}
-.tabs{width:430px}
-main{background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 0 70px rgb(2 6 23/.45)}
-footer{max-width:430px;margin:0 auto 96px;background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.topbar{width:430px;margin:0 auto;border-radius:0;border-left:1px solid rgb(255 255 255/.14);border-right:1px solid rgb(255 255 255/.14)}
+.tabs{width:430px;bottom:0;border-radius:20px 20px 0 0}
+main{overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 0 70px rgb(2 6 23/.45);padding-bottom:96px}
+footer{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
