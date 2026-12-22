@@ -1,4 +1,4 @@
-const CACHE = "safety1-vanila-v1";
+const CACHE = "safety1-vanila-v2";
 const SHELL = ["./", "./index.html", "./style.css", "./app.js"];
 
 self.addEventListener("install", (e) => {

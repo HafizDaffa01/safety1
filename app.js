@@ -37,7 +37,17 @@ const WOUND = {
   bakar: ["Singkirkan sumber panas; lepas perhiasan sebelum bengkak (jika menempel, jangan paksa).", "Bilas dengan air bersih suhu ruang 20 menit — pakai timer di bawah.", "Jangan pakai es, odol, mentega, atau pasta apa pun.", "Tutup longgar dengan kain/kasa bersih lembap; jangan pecahkan lepuh.", "Hubungi 112 jika luka luas, di wajah/tangan, atau korban lemas."],
 };
 
-if (typeof module !== "undefined") module.exports = { evaluateAsnt, formatKompak, detectRedFlag, MEDS, WOUND };
+// Validasi keluaran AI: buang selain bentuk persis ini (pengganti validasi server).
+function parseAssessment(text) {
+  try {
+    const o = JSON.parse(String(text).replace(/```(json)?/g, "").trim());
+    const ok = o && ["poor", "ok", "good"].includes(o.imageQuality) && ["minor", "moderate", "urgent"].includes(o.severity)
+      && Array.isArray(o.observable) && Array.isArray(o.immediateActions) && Array.isArray(o.avoid) && typeof o.escalate === "boolean";
+    return ok ? o : null;
+  } catch { return null; }
+}
+
+if (typeof module !== "undefined") module.exports = { evaluateAsnt, formatKompak, detectRedFlag, MEDS, WOUND, parseAssessment };
 
 // ---------- DOM ----------
 if (typeof document !== "undefined") {
@@ -129,6 +139,63 @@ if (typeof document !== "undefined") {
     renderBurn();
   });
   $("#burnReset").addEventListener("click", () => { stopBurn(); burnLeft = 1200; renderBurn(); });
+
+  // AI opsional (BYOK): kunci hanya di localStorage perangkat ini, tidak pernah ke repo/server.
+  const aiCfg = () => ({ base: $("#aiBase").value.trim().replace(/\/+$/, ""), key: $("#aiKey").value.trim(), model: $("#aiModel").value.trim() });
+  try {
+    const c = JSON.parse(localStorage.getItem("safety1-ai") || "{}");
+    if (c.base) $("#aiBase").value = c.base; if (c.key) $("#aiKey").value = c.key; if (c.model) $("#aiModel").value = c.model;
+  } catch {}
+  ["aiBase", "aiKey", "aiModel"].forEach((id) => $("#" + id).addEventListener("input", () => { try { localStorage.setItem("safety1-ai", JSON.stringify(aiCfg())); } catch {} }));
+
+  let aiPhotoData = null;
+  $("#aiPhoto").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => { // perkecil agar payload ringan
+      const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      aiPhotoData = cv.toDataURL("image/jpeg", .8);
+      $("#aiStatus").textContent = "Foto siap (" + f.name + ")";
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(f);
+  });
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  $("#aiBtn").addEventListener("click", async () => {
+    const { base, key, model } = aiCfg(), box = $("#aiResult"), st = $("#aiStatus");
+    const gagal = (m) => { st.textContent = ""; box.innerHTML = `<div class="box warn" role="alert"><p>${m}</p><p class="sub">Panduan statis di atas tetap berlaku.</p></div>`; };
+    if ($(".redflag:checked")) return gagal('Ada red flag — AI dilewati, hubungi <a href="tel:112">112</a> sekarang.');
+    if (!base || !key || !model) return gagal("Isi Base URL, API key, dan model vision dulu (tersimpan hanya di perangkat ini).");
+    if (!aiPhotoData) return gagal("Pilih/ambil foto luka dulu.");
+    st.textContent = "Menghubungi AI… (maks. 20 detik)";
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch(base + "/chat/completions", { method: "POST", signal: ctrl.signal,
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+        body: JSON.stringify({ model, messages: [{ role: "user", content: [
+          { type: "text", text: 'Kamu asisten P3K. Jawab HANYA JSON: {"imageQuality":"poor|ok|good","severity":"minor|moderate|urgent","observable":["..."],"immediateActions":["..."],"avoid":["..."],"escalate":true/false,"escalateReason":"..."} Jangan memberi diagnosis, nama obat, atau dosis. Jika foto buram/gelap/bukan luka, imageQuality="poor".' },
+          { type: "image_url", image_url: { url: aiPhotoData } } ] }] }) });
+      clearTimeout(t);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const a = parseAssessment(j.choices?.[0]?.message?.content || "");
+      if (!a) return gagal("Respons AI tidak valid dan dibuang. Coba lagi atau pakai panduan statis.");
+      if (a.imageQuality === "poor") return gagal("AI menolak: kualitas foto buruk (buram/gelap/bukan luka). Ambil ulang foto yang terang & fokus.");
+      const li = (arr) => arr.map((x) => `<li>${esc(x)}</li>`).join("");
+      box.innerHTML = `<div class="box" role="status"><h3>Hasil AI — bukan diagnosis</h3>
+        <p>Keparahan teramati: <strong>${a.severity}</strong></p>
+        ${a.observable.length ? `<p><strong>Teramati:</strong></p><ul class="steps">${li(a.observable)}</ul>` : ""}
+        <p><strong>Langkah segera:</strong></p><ol class="steps">${li(a.immediateActions)}</ol>
+        ${a.avoid.length ? `<p><strong>Hindari:</strong></p><ul class="steps">${li(a.avoid)}</ul>` : ""}
+        ${a.escalate ? `<p class="alert">Eskalasi: ${esc(a.escalateReason || "")} Hubungi <a href="tel:112">112</a>.</p>` : ""}
+        <p class="sub">AI bisa salah. Jika ragu, ikuti panduan statis / hubungi 112.</p></div>`;
+      st.textContent = "Selesai";
+    } catch (err) { clearTimeout(t); gagal("AI gagal dihubungi (" + (err.name === "AbortError" ? "timeout 20 dtk" : esc(err.message)) + "). Cek kunci/provider dan izin CORS provider."); }
+  });
 
   // ObatPedia: red flag mengunci hasil
   $("#medForm").addEventListener("submit", (e) => {

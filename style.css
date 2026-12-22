@@ -43,7 +43,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #beatDot{width:72px;height:72px;border-radius:0;background:var(--red);margin:0 auto 10px;opacity:.25;transition:opacity .1s,transform .1s}
 #beatDot.on{opacity:1;transform:scale(1.12)}
 fieldset label{display:flex;gap:8px;align-items:center;min-height:44px}
-input[type=search],form label input{flex:1;min-width:200px;min-height:48px;border-radius:0;border:1px solid var(--line);background:#000;color:var(--text);padding:10px 12px;font:inherit}
+input[type=search],form label input,.ai-box label input{flex:1;min-width:200px;min-height:48px;border-radius:0;border:1px solid var(--line);background:#000;color:var(--text);padding:10px 12px;font:inherit}
+.ai-box label{display:block;margin:10px 0;font-weight:600}.ai-box label input{display:block;width:100%;margin-top:6px}
 form label{display:block;margin:12px 0;font-weight:600}
 form label input{display:block;width:100%;margin-top:6px}
 pre{background:#000;border:1px solid var(--line);border-radius:0;padding:14px;white-space:pre-wrap;min-height:48px}

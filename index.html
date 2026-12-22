@@ -90,7 +90,7 @@
   <!-- LUKA -->
   <section data-panel="luka" aria-labelledby="h-luka" hidden>
     <h2 id="h-luka">Panduan Luka</h2>
-    <p class="sub">Versi simpel ini tanpa AI foto: panduan statis selalu bisa dibuka, termasuk saat AI/jaringan mati. Cek tanda bahaya dulu.</p>
+    <p class="sub">Panduan statis selalu bisa dibuka, termasuk saat AI/jaringan mati. Cek tanda bahaya dulu. AI foto bersifat opsional di bawah — pakai kunci milikmu sendiri.</p>
 
     <fieldset class="box">
       <legend>Tanda bahaya (red flag)</legend>
@@ -107,6 +107,20 @@
       <button type="button" class="pick" data-wound="bakar" aria-pressed="false"><strong>Luka bakar</strong><small>Kena panas / api / cairan panas</small></button>
     </div>
     <ol id="woundSteps" class="steps" aria-live="polite"></ol>
+
+    <div class="box ai-box">
+      <h3>AI — Analisis Foto (Opsional)</h3>
+      <p class="sub">Browsermu memanggil provider AI langsung. Kunci hanya disimpan di perangkat ini (localStorage) — tidak masuk repo, GitHub, atau `.env`. Gagal/timeout → panduan statis di atas tetap berlaku.</p>
+      <label>Base URL provider <input id="aiBase" placeholder="https://api.example.com/v1" autocomplete="off"></label>
+      <label>API key <input id="aiKey" type="password" autocomplete="off" placeholder="Kunci milikmu sendiri"></label>
+      <label>Model vision <input id="aiModel" placeholder="cth: gemini-3-1-flash-lite" autocomplete="off"></label>
+      <label>Foto luka <input id="aiPhoto" type="file" accept="image/*" capture="environment"></label>
+      <div class="row">
+        <button type="button" id="aiBtn" class="danger-btn">Analisis dengan AI</button>
+        <span id="aiStatus" class="sub" aria-live="polite"></span>
+      </div>
+      <div id="aiResult" aria-live="polite"></div>
+    </div>
 
     <div class="box burn" id="burnBox" hidden>
       <h3>⏱ Bilas luka bakar · 20 menit</h3>
