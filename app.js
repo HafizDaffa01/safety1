@@ -240,7 +240,21 @@ if (typeof document !== "undefined") {
   // KOMPAK: auto-simpan localStorage + salin
   const form = $("#kompakForm");
   const readKompak = () => Object.fromEntries(new FormData(form).entries());
-  const renderKompak = () => { $("#kompakPreview").textContent = formatKompak(readKompak()); };
+  const renderKompak = () => {
+    const d = readKompak();
+    const body = $("#kompakSheetBody");
+    body.replaceChildren();
+    KOMPAK_LABELS.forEach(([k, label]) => {
+      const row = document.createElement("div"); row.className = "kompak-row";
+      const dt = document.createElement("span"); dt.className = "kompak-label"; dt.textContent = label;
+      const dd = document.createElement("span"); dd.className = "kompak-value";
+      const v = (d[k] || "").trim();
+      dd.textContent = v || "—";
+      if (!v) dd.classList.add("is-empty");
+      row.append(dt, dd); body.appendChild(row);
+    });
+    $("#kompakTanggal").textContent = new Date().toLocaleString("id-ID");
+  };
   try { Object.entries(JSON.parse(localStorage.getItem("kompak") || "{}")).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; }); } catch {}
   form.addEventListener("input", () => { try { localStorage.setItem("kompak", JSON.stringify(readKompak())); } catch {} renderKompak(); });
   renderKompak();
@@ -249,5 +263,6 @@ if (typeof document !== "undefined") {
     catch { $("#copyStatus").textContent = "Gagal menyalin — salin manual dari kotak bawah."; }
   });
   $("#clearKompak").addEventListener("click", () => { form.reset(); localStorage.removeItem("kompak"); renderKompak(); $("#copyStatus").textContent = ""; });
+  $("#printKompak").addEventListener("click", () => { renderKompak(); window.print(); });
 
 }

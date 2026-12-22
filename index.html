@@ -1,4 +1,4 @@
-<!doctype html>
+w<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -179,7 +179,7 @@
   <!-- KOMPAK -->
   <section data-panel="kompak" aria-labelledby="h-kompak" hidden>
     <h2 id="h-kompak">Form KOMPAK</h2>
-    <p class="sub">Serah terima ke petugas: <strong>K</strong>eluhan, <strong>O</strong>bat, <strong>M</strong>akanan, <strong>P</strong>enyakit, <strong>A</strong>lergi, <strong>K</strong>ejadian. Tersimpan otomatis di perangkat ini.</p>
+    <p class="sub">Serah terima ke petugas: <strong>K</strong>eluhan, <strong>O</strong>bat, <strong>M</strong>akanan, <strong>P</strong>enyakit, <strong>A</strong>lergi, <strong>K</strong>ejadian. Tersimpan otomatis di perangkat ini dan tampil sebagai lembar serah terima yang bisa dicetak.</p>
     <form id="kompakForm">
       <label>Keluhan utama <input name="keluhan" placeholder="Cth: nyeri perut sejak tadi pagi"></label>
       <label>Obat yang sudah diminum <input name="obat" placeholder="Nama &amp; jam minum"></label>
@@ -190,10 +190,21 @@
     </form>
     <div class="row">
       <button type="button" id="copyKompak" class="primary-btn">Salin ringkasan</button>
+      <button type="button" id="printKompak" class="ghost-btn">Cetak / PDF</button>
       <button type="button" id="clearKompak" class="ghost-btn">Bersihkan</button>
       <span id="copyStatus" class="sub" aria-live="polite"></span>
     </div>
-    <pre id="kompakPreview" aria-live="polite"></pre>
+    <div id="kompakSheet" class="kompak-sheet">
+      <div class="kompak-head">
+        <div class="kompak-brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+          <div><strong>KOMPAK</strong><span>Form Serah Terima · Safety1 P3K</span></div>
+        </div>
+        <div class="kompak-meta"><span id="kompakTanggal">—</span><span class="kompak-112">112</span></div>
+      </div>
+      <div id="kompakSheetBody" class="kompak-body" aria-live="polite"></div>
+      <p class="kompak-foot">Diserahkan kepada petugas penerima. Bila kondisi memburuk, hubungi 112 dan ikuti instruksi operator.</p>
+    </div>
   </section>
 
   <!-- INFO -->
