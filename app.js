@@ -79,7 +79,7 @@ if (typeof document !== "undefined") {
 
   // Badge online/offline
   const badge = $("#offlineBadge");
-  const setBadge = () => { badge.textContent = navigator.onLine ? "Online" : "Offline — tetap bisa P3K"; badge.classList.toggle("off", !navigator.onLine); };
+  const setBadge = () => { badge.textContent = navigator.onLine ? "Online" : "Offline"; badge.classList.toggle("off", !navigator.onLine); };
   addEventListener("online", setBadge); addEventListener("offline", setBadge); setBadge();
 
   // Triase ASNT
