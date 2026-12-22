@@ -150,7 +150,7 @@ if (typeof document !== "undefined") {
     burnEnd = Date.now() + burnLeft * 1000;
     burnTimer = setInterval(() => {
       burnLeft = Math.max(0, Math.ceil((burnEnd - Date.now()) / 1000)); renderBurn();
-      if (!burnLeft) { stopBurn(); $("#burnBox").insertAdjacentHTML("beforeend", '<p class="alert">⏰ 20 menit selesai. Jika belum membaik, hubungi 112.</p>'); }
+      if (!burnLeft) { stopBurn(); $("#burnBox").insertAdjacentHTML("beforeend", '<p class="alert">20 menit selesai. Jika belum membaik, hubungi 112.</p>'); }
     }, 250);
     renderBurn();
   });
@@ -228,7 +228,7 @@ if (typeof document !== "undefined") {
     const q = $("#medQuery").value.trim(), box = $("#medResult");
     if (!q) return (box.innerHTML = '<p class="sub">Tulis keluhan dulu ya.</p>');
     const flag = detectRedFlag(q);
-    if (flag) return (box.innerHTML = `<div class="box warn" role="alert">🚨 “${q}” mengandung tanda bahaya (<b>${flag}</b>). Hasil obat dikunci — hubungi <a href="tel:112">112</a> sekarang.</div>`);
+    if (flag) return (box.innerHTML = `<div class="box warn" role="alert">“${q}” mengandung tanda bahaya (<b>${flag}</b>). Hasil obat dikunci — hubungi <a href="tel:112">112</a> sekarang.</div>`);
     const hits = MEDS.filter((m) => { const t = norm(q); return m.kw.some((k) => norm(k).split(" ").some((w) => t.includes(w))); });
     box.innerHTML = hits.length
       ? hits.map((m) => `<article class="med-card"><h3>${m.name} <span class="tag">${m.cat}</span></h3><p>${m.dose}</p><p><strong>Waspada:</strong> ${m.warn.join(" ")}</p><p><strong>Hindari bila:</strong> ${m.contra.join(", ")}</p></article>`).join("")

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safety1 — P3K Sekolah</title>
 <meta name="description" content="Triase ASNT, metronom RJP 110 BPM, panduan luka, ObatPedia, form KOMPAK, dan latihan skenario. Pure HTML/CSS/JS, bisa offline.">
-<meta name="theme-color" content="#0b1220">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1220'/%3E%3Cpath d='M42 12h16v30h30v16H58v30H42V58H12V42h30z' fill='%23ef4444'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F8FAFC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23DC2626'/%3E%3Cpath d='M42 12h16v30h30v16H58v30H42V58H12V42h30z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,12 +14,12 @@
 
 <header class="topbar">
   <div>
-    <h1><span aria-hidden="true">✚</span> Safety1</h1>
+    <h1><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#DC2626" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg> Safety1</h1>
     <p>P3K untuk sekolah &amp; rumah · Deterministik &amp; offline — jalan tanpa AI, jaringan, atau API key.</p>
   </div>
   <div class="top-actions">
     <span id="offlineBadge" class="badge" role="status">Online</span>
-    <a class="call112" href="tel:112">📞 112</a>
+    <a class="call112" href="tel:112" aria-label="Telepon darurat 112">112</a>
   </div>
 </header>
 
@@ -58,7 +58,7 @@
       <p id="triageMessage"></p>
       <p id="recoveryText" class="sub" hidden><strong>Posisi pemulihan:</strong> baringkan miring, tekuk tungkai atas, sangga kepala, jangan tinggalkan korban. Pantau napas sampai bantuan datang.</p>
       <div class="row">
-        <a class="call112" href="tel:112" id="call112Link" hidden>📞 Hubungi 112 sekarang</a>
+        <a class="call112" href="tel:112" id="call112Link" hidden>Hubungi 112 sekarang</a>
         <button type="button" id="toRjp" class="danger-btn" hidden>▶ Mulai metronom RJP</button>
         <button type="button" id="resetTriage" class="ghost-btn">↺ Ulangi</button>
       </div>
@@ -143,7 +143,7 @@
       <label><input type="checkbox" class="redflag" value="luka bakar luas atau di wajah"> Luka bakar luas / di wajah</label>
       <label><input type="checkbox" class="redflag" value="benda tertancap"> Ada benda tertancap</label>
       <label><input type="checkbox" class="redflag" value="korban lemas atau pingsan"> Korban lemas / pingsan</label>
-      <p id="woundAlert" class="alert" aria-live="polite" hidden>🚨 Ada red flag: hubungi <a href="tel:112">112</a> sekarang. Jangan cabut benda yang tertancap; tekan dengan kasa bersih di sekitar luka.</p>
+      <p id="woundAlert" class="alert" aria-live="polite" hidden>Ada red flag: hubungi <a href="tel:112">112</a> sekarang. Jangan cabut benda yang tertancap; tekan dengan kasa bersih di sekitar luka.</p>
     </fieldset>
 
     <div class="grid2">
@@ -153,7 +153,7 @@
     <ol id="woundSteps" class="steps" aria-live="polite"></ol>
 
     <div class="box burn" id="burnBox" hidden>
-      <h3>⏱ Bilas luka bakar · 20 menit</h3>
+      <h3>Bilas luka bakar · 20 menit</h3>
       <p class="sub">Alirkan air bersih suhu ruang ke luka. Jangan pakai es, odol, atau mentega.</p>
       <div class="row">
         <output id="burnClock" aria-label="Sisa waktu bilas 20:00">20:00</output>
@@ -188,7 +188,7 @@
       <label>Kejadian <input name="kejadian" placeholder="Kronologi singkat"></label>
     </form>
     <div class="row">
-      <button type="button" id="copyKompak" class="primary-btn">📋 Salin ringkasan</button>
+      <button type="button" id="copyKompak" class="primary-btn">Salin ringkasan</button>
       <button type="button" id="clearKompak" class="ghost-btn">Bersihkan</button>
       <span id="copyStatus" class="sub" aria-live="polite"></span>
     </div>
