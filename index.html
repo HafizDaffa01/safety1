@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safety1 — P3K Sekolah</title>
-<meta name="description" content="Triase ASNT, metronom RJP 110 BPM, panduan luka, ObatPedia, dan form KOMPAK. Pure HTML/CSS/JS, bisa offline.">
+<meta name="description" content="Triase ASNT, metronom RJP 110 BPM, panduan luka, ObatPedia, form KOMPAK, dan latihan skenario. Pure HTML/CSS/JS, bisa offline.">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1220'/%3E%3Cpath d='M42 12h16v30h30v16H58v30H42V58H12V42h30z' fill='%23ef4444'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -15,7 +15,7 @@
 <header class="topbar">
   <div>
     <h1><span aria-hidden="true">✚</span> Safety1</h1>
-    <p>P3K untuk sekolah &amp; rumah · AI-assisted, never AI-dependent</p>
+    <p>P3K untuk sekolah &amp; rumah · Deterministik &amp; offline — jalan tanpa AI, jaringan, atau API key.</p>
   </div>
   <div class="top-actions">
     <span id="offlineBadge" class="badge" role="status">Online</span>
@@ -90,7 +90,7 @@
   <!-- LUKA -->
   <section data-panel="luka" aria-labelledby="h-luka" hidden>
     <h2 id="h-luka">Panduan Luka</h2>
-    <p class="sub">Panduan statis selalu bisa dibuka, termasuk saat AI/jaringan mati. Cek tanda bahaya dulu. AI foto bersifat opsional di bawah — pakai kunci milikmu sendiri.</p>
+    <p class="sub">Panduan statis selalu bisa dibuka, termasuk offline. Cek tanda bahaya dulu.</p>
 
     <fieldset class="box">
       <legend>Tanda bahaya (red flag)</legend>
@@ -107,20 +107,6 @@
       <button type="button" class="pick" data-wound="bakar" aria-pressed="false"><strong>Luka bakar</strong><small>Kena panas / api / cairan panas</small></button>
     </div>
     <ol id="woundSteps" class="steps" aria-live="polite"></ol>
-
-    <div class="box ai-box">
-      <h3>AI — Analisis Foto (Opsional)</h3>
-      <p class="sub">Browsermu memanggil provider AI langsung. Kunci hanya disimpan di perangkat ini (localStorage) — tidak masuk repo, GitHub, atau `.env`. Gagal/timeout → panduan statis di atas tetap berlaku.</p>
-      <label>Base URL provider <input id="aiBase" placeholder="https://api.example.com/v1" autocomplete="off"></label>
-      <label>API key <input id="aiKey" type="password" autocomplete="off" placeholder="Kunci milikmu sendiri"></label>
-      <label>Model vision <input id="aiModel" placeholder="cth: gemini-3-1-flash-lite" autocomplete="off"></label>
-      <label>Foto luka <input id="aiPhoto" type="file" accept="image/*" capture="environment"></label>
-      <div class="row">
-        <button type="button" id="aiBtn" class="danger-btn">Analisis dengan AI</button>
-        <span id="aiStatus" class="sub" aria-live="polite"></span>
-      </div>
-      <div id="aiResult" aria-live="polite"></div>
-    </div>
 
     <div class="box burn" id="burnBox" hidden>
       <h3>⏱ Bilas luka bakar · 20 menit</h3>
@@ -170,10 +156,9 @@
     <h2 id="h-info">Info</h2>
     <div class="box">
       <h3>Prinsip Safety1</h3>
-      <p>“AI-assisted, never AI-dependent.” Jalur kritis — triase, cek napas, RJP 112, KOMPAK — deterministik dan jalan tanpa AI/jaringan. Versi vanilla ini membuang server AI dan peta agar bisa dijelaskan baris per baris di Q&amp;A; panduan luka statis membuka Burn Timer langsung.</p>
+      <p>“Deterministik &amp; offline.” Jalur kritis — triase, cek napas, RJP 112, KOMPAK — berjalan tanpa AI, jaringan, atau API key. Versi ini sengaja hanya empat file vanilla agar bisa dijelaskan baris per baris di Q&amp;A; panduan luka statis membuka Burn Timer langsung.</p>
       <h3>Yang sengaja tidak ada di versi simpel</h3>
       <ul>
-        <li>Foto luka → AI (butuh API key/server; rawan timeout saat demo).</li>
         <li>Peta gempa BMKG (butuh jaringan; versi ini offline-first).</li>
       </ul>
       <h3>Disclaimer</h3>
