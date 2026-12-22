@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety1 — P3K Sekolah</title>
+<meta name="description" content="Triase ASNT, metronom RJP 110 BPM, panduan luka, ObatPedia, dan form KOMPAK. Pure HTML/CSS/JS, bisa offline.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1220'/%3E%3Cpath d='M42 12h16v30h30v16H58v30H42V58H12V42h30z' fill='%23ef4444'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#konten">Lewati ke konten</a>
+
+<header class="topbar">
+  <div>
+    <h1><span aria-hidden="true">✚</span> Safety1</h1>
+    <p>P3K untuk sekolah &amp; rumah · AI-assisted, never AI-dependent</p>
+  </div>
+  <div class="top-actions">
+    <span id="offlineBadge" class="badge" role="status">Online</span>
+    <a class="call112" href="tel:112">📞 112</a>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Modul Safety1">
+  <button type="button" data-tab="triase" aria-pressed="true">Triase</button>
+  <button type="button" data-tab="rjp" aria-pressed="false">RJP</button>
+  <button type="button" data-tab="luka" aria-pressed="false">Luka</button>
+  <button type="button" data-tab="obat" aria-pressed="false">Obat</button>
+  <button type="button" data-tab="kompak" aria-pressed="false">KOMPAK</button>
+  <button type="button" data-tab="info" aria-pressed="false">Info</button>
+</nav>
+
+<main id="konten">
+  <!-- TRIASE -->
+  <section data-panel="triase" aria-labelledby="h-triase">
+    <h2 id="h-triase">Triase ASNT</h2>
+    <p class="sub">Pilih respons korban. Ini penentu langkah pertama, bukan diagnosis.</p>
+    <div class="grid2" id="asntButtons" role="group" aria-label="Respons korban">
+      <button type="button" data-level="awas" aria-pressed="false"><strong>Awas</strong><small>Sadar dan responsif</small></button>
+      <button type="button" data-level="suara" aria-pressed="false"><strong>Suara</strong><small>Merespons suara</small></button>
+      <button type="button" data-level="nyeri" aria-pressed="false"><strong>Nyeri</strong><small>Hanya merespons nyeri</small></button>
+      <button type="button" data-level="tidak_respon" aria-pressed="false"><strong>Tidak Respon</strong><small>Tidak merespons sama sekali</small></button>
+    </div>
+
+    <div id="breathingBox" class="box warn" hidden>
+      <h3>Cek napas korban</h3>
+      <p>Amati dada selama 10 detik. Jika ragu, anggap napas tidak normal.</p>
+      <div class="grid2">
+        <button type="button" id="breathNormal" class="ok-btn">Napas normal</button>
+        <button type="button" id="breathAbnormal" class="danger-btn">Tidak bernapas normal / ragu</button>
+      </div>
+    </div>
+
+    <div id="triageResult" class="box" aria-live="polite" hidden>
+      <p id="triageMessage"></p>
+      <p id="recoveryText" class="sub" hidden><strong>Posisi pemulihan:</strong> baringkan miring, tekuk tungkai atas, sangga kepala, jangan tinggalkan korban. Pantau napas sampai bantuan datang.</p>
+      <div class="row">
+        <a class="call112" href="tel:112" id="call112Link" hidden>📞 Hubungi 112 sekarang</a>
+        <button type="button" id="toRjp" class="danger-btn" hidden>▶ Mulai metronom RJP</button>
+        <button type="button" id="resetTriage" class="ghost-btn">↺ Ulangi</button>
+      </div>
+    </div>
+    <p class="sub">Jika ragu, perlakukan sebagai darurat. RJP hanya dimulai jika korban tidak bernapas normal.</p>
+  </section>
+
+  <!-- RJP -->
+  <section data-panel="rjp" aria-labelledby="h-rjp" hidden>
+    <h2 id="h-rjp">RJP Hands-Only · 110 BPM</h2>
+    <p class="sub">Tekan kuat dan cepat di tengah dada, sekitar 5–6 cm. Lanjutkan sampai bantuan datang atau korban bernapas normal.</p>
+    <div class="rjp-box">
+      <div id="beatDot" aria-hidden="true"></div>
+      <p><strong id="beatCount">0</strong> kompresi · <strong>110 BPM</strong></p>
+      <div class="row center">
+        <button type="button" id="metronomeBtn" class="danger-btn big">▶ Mulai metronom</button>
+        <button type="button" id="metronomeReset" class="ghost-btn">↺ Reset</button>
+      </div>
+      <p class="sub">Suara dijadwalkan ke depan dengan Web Audio (lookahead scheduler), bukan kejutan <code>setInterval</code> — jadi tempo tetap ajeg walau tab sibuk.</p>
+    </div>
+    <ol class="steps">
+      <li>Pastikan area aman untuk penolong dan korban.</li>
+      <li>Cek respons (ASNT) dan napas. Jika tidak bernapas normal, mulai RJP.</li>
+      <li>Hubungi 112 atau minta orang lain menghubungi.</li>
+      <li>Letakkan tumit tangan di tengah dada. Tekan ±5–6 cm, ikuti 110 BPM.</li>
+      <li>Lepas penuh tiap kompresi; jangan berhenti lama-lama.</li>
+    </ol>
+  </section>
+
+  <!-- LUKA -->
+  <section data-panel="luka" aria-labelledby="h-luka" hidden>
+    <h2 id="h-luka">Panduan Luka</h2>
+    <p class="sub">Versi simpel ini tanpa AI foto: panduan statis selalu bisa dibuka, termasuk saat AI/jaringan mati. Cek tanda bahaya dulu.</p>
+
+    <fieldset class="box">
+      <legend>Tanda bahaya (red flag)</legend>
+      <label><input type="checkbox" class="redflag" value="perdarahan tidak berhenti"> Perdarahan tidak berhenti</label>
+      <label><input type="checkbox" class="redflag" value="luka dalam atau lebar"> Luka dalam / terbuka lebar</label>
+      <label><input type="checkbox" class="redflag" value="luka bakar luas atau di wajah"> Luka bakar luas / di wajah</label>
+      <label><input type="checkbox" class="redflag" value="benda tertancap"> Ada benda tertancap</label>
+      <label><input type="checkbox" class="redflag" value="korban lemas atau pingsan"> Korban lemas / pingsan</label>
+      <p id="woundAlert" class="alert" aria-live="polite" hidden>🚨 Ada red flag: hubungi <a href="tel:112">112</a> sekarang. Jangan cabut benda yang tertancap; tekan dengan kasa bersih di sekitar luka.</p>
+    </fieldset>
+
+    <div class="grid2">
+      <button type="button" class="pick" data-wound="sayat" aria-pressed="true"><strong>Luka sayat / lecet</strong><small>Sayat kecil, lecet, gores</small></button>
+      <button type="button" class="pick" data-wound="bakar" aria-pressed="false"><strong>Luka bakar</strong><small>Kena panas / api / cairan panas</small></button>
+    </div>
+    <ol id="woundSteps" class="steps" aria-live="polite"></ol>
+
+    <div class="box burn" id="burnBox" hidden>
+      <h3>⏱ Bilas luka bakar · 20 menit</h3>
+      <p class="sub">Alirkan air bersih suhu ruang ke luka. Jangan pakai es, odol, atau mentega.</p>
+      <div class="row">
+        <output id="burnClock" aria-label="Sisa waktu bilas 20:00">20:00</output>
+        <button type="button" id="burnBtn" class="primary-btn">▶ Mulai</button>
+        <button type="button" id="burnReset" class="ghost-btn">↺ Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBAT -->
+  <section data-panel="obat" aria-labelledby="h-obat" hidden>
+    <h2 id="h-obat">ObatPedia</h2>
+    <p class="sub">Info obat bebas dari label kemasan — bukan resep. Tulis keluhanmu, misalnya “demam” atau “nyeri dada”.</p>
+    <form id="medForm" class="row">
+      <label class="visually-hidden" for="medQuery">Keluhan</label>
+      <input id="medQuery" type="search" placeholder="Keluhan… cth: demam, batuk, diare" autocomplete="off">
+      <button type="submit" class="primary-btn">Cari</button>
+    </form>
+    <div id="medResult" aria-live="polite"></div>
+  </section>
+
+  <!-- KOMPAK -->
+  <section data-panel="kompak" aria-labelledby="h-kompak" hidden>
+    <h2 id="h-kompak">Form KOMPAK</h2>
+    <p class="sub">Serah terima ke petugas: <strong>K</strong>eluhan, <strong>O</strong>bat, <strong>M</strong>akanan, <strong>P</strong>enyakit, <strong>A</strong>lergi, <strong>K</strong>ejadian. Tersimpan otomatis di perangkat ini.</p>
+    <form id="kompakForm">
+      <label>Keluhan utama <input name="keluhan" placeholder="Cth: nyeri perut sejak tadi pagi"></label>
+      <label>Obat yang sudah diminum <input name="obat" placeholder="Nama &amp; jam minum"></label>
+      <label>Makanan terakhir <input name="makanan" placeholder="Apa &amp; jam berapa"></label>
+      <label>Penyakit / riwayat <input name="penyakit" placeholder="Cth: asma, diabetes"></label>
+      <label>Alergi <input name="alergi" placeholder="Obat / makanan"></label>
+      <label>Kejadian <input name="kejadian" placeholder="Kronologi singkat"></label>
+    </form>
+    <div class="row">
+      <button type="button" id="copyKompak" class="primary-btn">📋 Salin ringkasan</button>
+      <button type="button" id="clearKompak" class="ghost-btn">Bersihkan</button>
+      <span id="copyStatus" class="sub" aria-live="polite"></span>
+    </div>
+    <pre id="kompakPreview" aria-live="polite"></pre>
+  </section>
+
+  <!-- INFO -->
+  <section data-panel="info" aria-labelledby="h-info" hidden>
+    <h2 id="h-info">Info</h2>
+    <div class="box">
+      <h3>Prinsip Safety1</h3>
+      <p>“AI-assisted, never AI-dependent.” Jalur kritis — triase, cek napas, RJP 112, KOMPAK — deterministik dan jalan tanpa AI/jaringan. Versi vanilla ini membuang server AI dan peta agar bisa dijelaskan baris per baris di Q&amp;A; panduan luka statis membuka Burn Timer langsung.</p>
+      <h3>Yang sengaja tidak ada di versi simpel</h3>
+      <ul>
+        <li>Foto luka → AI (butuh API key/server; rawan timeout saat demo).</li>
+        <li>Peta gempa BMKG (butuh jaringan; versi ini offline-first).</li>
+      </ul>
+      <h3>Disclaimer</h3>
+      <p>Alat bantu P3K untuk orang awam, bukan pengganti diagnosis/penanganan tenaga medis. Jika ragu, hubungi <a href="tel:112">112</a> dan ikuti instruksi operator. Sumber obat: label kemasan (BPOM), verifikasi ulang dengan apoteker.</p>
+      <h3>Menjalankan</h3>
+      <p><code>python3 -m http.server 8000</code> lalu buka <code>http://localhost:8000</code>. File: <code>index.html · style.css · app.js · sw.js</code>.</p>
+
+    </div>
+  </section>
+</main>
+
+<footer><p>Safety1 · 112 darurat · 119 ambulans (coba 112 dulu) · Dibuka offline setelah kunjungan pertama.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

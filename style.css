@@ -1,0 +1,48 @@
+:root{--bg:#0b1220;--panel:#111a2e;--line:#26334d;--text:#f1f5f9;--muted:#94a3b8;--red:#ef4444;--amber:#f59e0b;--green:#22c55e;--accent:#fb923c}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+a{color:#fca5a5}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:9}
+.visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.topbar{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:16px;max-width:760px;margin:auto}
+h1{margin:0;font-size:1.5rem}h2{margin:.2rem 0}h3{margin:.2rem 0 .4rem}
+.topbar p,.sub{color:var(--muted);font-size:.9rem;margin:.2rem 0}
+.top-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.badge{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--muted)}
+.badge.off{color:#fecaca;border-color:var(--red)}
+.call112{background:var(--red);color:#fff!important;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 14px;min-height:48px;display:inline-flex;align-items:center}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line);justify-content:flex-start}
+@media(min-width:760px){.tabs{justify-content:center}}
+.tabs button{min-height:48px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+main{max-width:760px;margin:auto;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.grid2 button,.pick{min-height:88px;text-align:left;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:14px;cursor:pointer;font:inherit}
+.grid2 button[aria-pressed="true"],.pick[aria-pressed="true"]{border-color:var(--red);background:#3b1114}
+.grid2 small,.pick small{display:block;color:var(--muted);margin-top:4px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:12px 0}
+.box.warn{border-color:#92400e;background:#2a1a08}
+.box.burn{border-color:#9a3412;background:#2a1408}
+.alert{color:#fecaca;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row.center{justify-content:center}
+.primary-btn,.danger-btn,.ok-btn,.ghost-btn{min-height:48px;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;border:1px solid var(--line);font:inherit}
+.primary-btn{background:var(--accent);border-color:var(--accent);color:#111}
+.danger-btn{background:#7f1d1d;color:#fff;border-color:var(--red)}
+.ok-btn{background:#14532d;color:#fff;border-color:var(--green)}
+.ghost-btn{background:transparent;color:var(--text)}
+.big{font-size:1.05rem;padding:14px 22px}
+.steps{padding-left:1.2rem}.steps li{margin:8px 0;color:#cbd5e1}
+.rjp-box{text-align:center;border:1px solid #7f1d1d;background:#220b0d;border-radius:16px;padding:20px;margin:12px 0}
+#beatDot{width:72px;height:72px;border-radius:50%;background:var(--red);margin:0 auto 10px;opacity:.25;transition:opacity .1s,transform .1s}
+#beatDot.on{opacity:1;transform:scale(1.12)}
+fieldset label{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=search],form label input{flex:1;min-width:200px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1220;color:var(--text);padding:10px 12px;font:inherit}
+form label{display:block;margin:12px 0;font-weight:600}
+form label input{display:block;width:100%;margin-top:6px}
+pre{background:#020617;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;min-height:48px}
+.med-card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:12px 0}
+.med-card h3{margin-bottom:2px}.tag{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+output{font:700 1.8rem ui-monospace,monospace;background:#020617;border:1px solid #9a3412;border-radius:12px;padding:8px 14px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}
