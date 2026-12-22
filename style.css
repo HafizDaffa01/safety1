@@ -7,7 +7,7 @@ a{color:var(--blue-hover);transition:color .15s ease}
 button{cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;z-index:9}
 .visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.topbar{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:20px;width:min(760px,calc(100% - 24px));margin:12px auto 0;color:#fff;border-radius:24px;background:radial-gradient(520px 220px at 88% -30%,rgb(220 38 38/.38),transparent 62%),linear-gradient(135deg,#0F172A,#1E3A5F);box-shadow:0 10px 28px rgb(15 23 42/.22)}
+.topbar{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:20px;width:min(430px,calc(100% - 24px));margin:12px auto 0;color:#fff;border-radius:24px;background:radial-gradient(520px 220px at 88% -30%,rgb(220 38 38/.38),transparent 62%),linear-gradient(135deg,#0F172A,#1E3A5F);box-shadow:0 10px 28px rgb(15 23 42/.22)}
 .topbar :focus-visible{outline-color:#FBBF24}
 h1 svg{background:var(--red);border-radius:9px;padding:6px;width:36px;height:36px;flex-shrink:0}
 h1{margin:0;font-size:1.375rem;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:.5rem}
@@ -22,12 +22,12 @@ h3{margin:.2rem 0;font-size:1.125rem;font-weight:650}
 .top-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .call112{background:var(--red);color:#fff!important;text-decoration:none;font-weight:700;border-radius:10px;padding:.5rem .9rem;min-height:48px;display:inline-flex;align-items:center}
 .call112:hover{background:var(--red-hover)}
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:10;display:flex;gap:4px;width:min(760px,calc(100% - 24px));padding:8px;background:rgb(15 23 42/.94);backdrop-filter:blur(10px);border:1px solid rgb(255 255 255/.14);border-radius:20px;box-shadow:0 14px 34px rgb(15 23 42/.30)}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:10;display:flex;gap:4px;width:min(430px,calc(100% - 24px));padding:8px;background:rgb(15 23 42/.94);backdrop-filter:blur(10px);border:1px solid rgb(255 255 255/.14);border-radius:20px;box-shadow:0 14px 34px rgb(15 23 42/.30)}
 .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:7px 2px;border:1px solid transparent;background:transparent;color:#CBD5E1;border-radius:14px;font:600 .68rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;white-space:nowrap}
 .tabs button svg{width:20px;height:20px}
 .tabs button[aria-pressed="true"]{background:var(--red);color:#fff}
 .tabs :focus-visible{outline-color:#FBBF24}
-main{max-width:760px;margin:auto;padding:16px 16px 112px}
+main{max-width:430px;margin:auto;padding:16px 16px 112px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .grid2 button,.pick{min-height:88px;text-align:left;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:14px;cursor:pointer;font:inherit;box-shadow:0 1px 2px rgb(15 23 42/.04)}
 .grid2 button[aria-pressed="true"],.pick[aria-pressed="true"]{border-color:var(--red);background:var(--red-bg)}
@@ -77,4 +77,9 @@ output{font:700 1.05rem ui-monospace,SFMono-Regular,Menlo,monospace;font-variant
 #burnClock{font-size:1.8rem}
 footer{text-align:center;color:var(--muted);background:var(--panel);border-top:1px solid var(--line);padding:16px;border-top-width:1px}
 footer p{margin:0}
+@media(min-width:480px){
+body{background:radial-gradient(900px 520px at 12% -10%,rgb(220 38 38/.22),transparent 60%),radial-gradient(900px 620px at 92% 112%,rgb(37 99 235/.28),transparent 60%),linear-gradient(160deg,#0B1220,#1E293B)}
+main{background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 0 70px rgb(2 6 23/.45)}
+footer{max-width:430px;margin:0 auto;background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
