@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { LATIHAN_CASES, urutanLatihan, gradeLatihan } = require("../app.js");
+const { LATIHAN_CASES, urutanLatihan, gradeLatihan } = require("../js/logika.js");
 const kasus = (id) => LATIHAN_CASES.find((k) => k.id === id);
 
 test("urutanLatihan dengan rng nol deterministik", () => {
