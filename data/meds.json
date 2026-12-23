@@ -1,0 +1,578 @@
+[
+  {
+    "name": "Paracetamol",
+    "cat": "Bebas",
+    "kw": [
+      "demam",
+      "panas",
+      "badan panas",
+      "meriang",
+      "sakit kepala",
+      "pusing",
+      "nyeri",
+      "pegal",
+      "sakit gigi",
+      "ngilu",
+      "nyeri haid",
+      "sumeng",
+      "migrain"
+    ],
+    "dose": "Dewasa: 500 mg tiap 4–6 jam bila perlu. Maks. 4.000 mg/24 jam. Ikuti label.",
+    "warn": [
+      "Jangan digabung produk lain berisi paracetamol.",
+      "Hindari alkohol. Overdosis dapat merusak hati."
+    ],
+    "contra": [
+      "Penyakit hati berat"
+    ]
+  },
+  {
+    "name": "Ibuprofen",
+    "cat": "Bebas",
+    "kw": [
+      "nyeri",
+      "demam",
+      "panas",
+      "nyeri haid",
+      "dismenore",
+      "kram perut",
+      "nyeri otot",
+      "pegal",
+      "sakit gigi",
+      "bengkak",
+      "keseleo",
+      "nyeri sendi",
+      "pusing"
+    ],
+    "dose": "Dewasa: 200–400 mg tiap 4–6 jam setelah makan. Maks. 1.200 mg/24 jam tanpa resep.",
+    "warn": [
+      "Dapat menyebabkan nyeri lambung.",
+      "Hindari saat dehidrasi berat."
+    ],
+    "contra": [
+      "Tukak lambung aktif",
+      "Penyakit ginjal berat",
+      "Alergi NSAID"
+    ]
+  },
+  {
+    "name": "Oralit",
+    "cat": "Bebas",
+    "kw": [
+      "diare",
+      "mencret",
+      "bab cair",
+      "muntah",
+      "dehidrasi",
+      "lemas",
+      "kurang cairan",
+      "mulai dehidrasi",
+      "pusing lemas",
+      "keringat dingin"
+    ],
+    "dose": "1 sachet dalam 200 mL air matang. Minum sedikit-sedikit sesuai kebutuhan.",
+    "warn": [
+      "Gunakan air matang."
+    ],
+    "contra": [
+      "Gagal ginjal berat tanpa pengawasan"
+    ]
+  },
+  {
+    "name": "Attapulgite (cth. New Diatabs / Biodiar)",
+    "cat": "Bebas",
+    "kw": [
+      "diare",
+      "mencret",
+      "bab cair",
+      "sakit perut diare",
+      "mules",
+      "mulai diare",
+      "bab terus"
+    ],
+    "dose": "Dewasa: 2 tablet setelah buang air besar pertama, lalu 2 tablet tiap BAB cair. Maks. 12 tablet/24 jam.",
+    "warn": [
+      "Beri jarak 2–3 jam dari obat lain.",
+      "Tetap minum oralit agar tidak dehidrasi."
+    ],
+    "contra": [
+      "Demam tinggi disertai darah pada tinja",
+      "Sembelit/obstruksi usus"
+    ]
+  },
+  {
+    "name": "Antasida",
+    "cat": "Bebas",
+    "kw": [
+      "maag",
+      "perut perih",
+      "kembung",
+      "nyeri lambung",
+      "heartburn",
+      "asam lambung",
+      "mual",
+      "begah",
+      "perih ulu hati",
+      "telat makan",
+      "sakit perut"
+    ],
+    "dose": "Dewasa: 1–2 tablet kunyah 1 jam setelah makan dan sebelum tidur bila perlu.",
+    "warn": [
+      "Beri jarak ±2 jam dari obat lain.",
+      "Kunyah dulu sebelum ditelan."
+    ],
+    "contra": [
+      "Gagal ginjal berat"
+    ]
+  },
+  {
+    "name": "Minyak Kayu Putih",
+    "cat": "Bebas (Herbal)",
+    "kw": [
+      "mual",
+      "kembung",
+      "masuk angin",
+      "perut dingin",
+      "pusing",
+      "gatal",
+      "digigit nyamuk",
+      "digigit serangga",
+      "pegal",
+      "meriang",
+      "kedinginan",
+      "mules"
+    ],
+    "dose": "Oleskan secukupnya pada bagian tubuh yang membutuhkan (perut, dada, pelipis, atau area gigitan serangga).",
+    "warn": [
+      "Hanya untuk pemakaian luar.",
+      "Hindari area mata, mulut, dan luka terbuka."
+    ],
+    "contra": [
+      "Iritasi kulit berat atau alergi minyak kayu putih"
+    ]
+  },
+  {
+    "name": "Minyak Angin / Balsem",
+    "cat": "Bebas",
+    "kw": [
+      "pusing",
+      "sakit kepala",
+      "mual",
+      "mabuk perjalanan",
+      "pegal",
+      "otot tegang",
+      "keseleo ringan",
+      "masuk angin",
+      "hidung tersumbat",
+      "leher kaku",
+      "digigit serangga"
+    ],
+    "dose": "Oleskan tipis pada pelipis, leher, dada, atau bagian otot yang pegal sesuai kebutuhan.",
+    "warn": [
+      "Hanya pemakaian luar.",
+      "Cuci tangan setelah mengoleskan agar tidak kena mata."
+    ],
+    "contra": [
+      "Luka terbuka",
+      "Anak di bawah 2 tahun (untuk varian balsem kuat)"
+    ]
+  },
+  {
+    "name": "Cairan Inhaler / Amonia (Aromaterapi)",
+    "cat": "Bebas",
+    "kw": [
+      "pingsan",
+      "hampir pingsan",
+      "pusing",
+      "kunang-kunang",
+      "mual",
+      "lemas",
+      "sesak hidung",
+      "hidung tersumbat",
+      "ngantuk",
+      "kliyengan"
+    ],
+    "dose": "Hirup uap aromanya secara perlahan dengan jarak aman dari hidung.",
+    "warn": [
+      "Jangan terlalu dekat dengan hidung atau mata.",
+      "Segera hentikan jika terasa perih."
+    ],
+    "contra": [
+      "Iritasi saluran napas berat"
+    ]
+  },
+  {
+    "name": "Cetirizine",
+    "cat": "Bebas terbatas",
+    "kw": [
+      "alergi",
+      "gatal",
+      "bersin",
+      "pilek",
+      "biduran",
+      "ruam",
+      "bentol",
+      "bengkak alergi",
+      "gatal-gatal",
+      "hidung meler"
+    ],
+    "dose": "Dewasa & anak ≥12 th: 10 mg sekali sehari.",
+    "warn": [
+      "Dapat menyebabkan kantuk. Hati-hati mengemudi."
+    ],
+    "contra": [
+      "Alergi cetirizine",
+      "Gagal ginjal berat"
+    ]
+  },
+  {
+    "name": "Loratadine",
+    "cat": "Bebas terbatas",
+    "kw": [
+      "alergi",
+      "gatal",
+      "bersin",
+      "pilek",
+      "biduran",
+      "ruam",
+      "bentol",
+      "hidung meler",
+      "gatal mata"
+    ],
+    "dose": "Dewasa & anak ≥12 th: 10 mg sekali sehari.",
+    "warn": [
+      "Konsultasi jika hamil/menyusui.",
+      "Umumnya tidak se-ngantuk cetirizine/CTM."
+    ],
+    "contra": [
+      "Alergi loratadine"
+    ]
+  },
+  {
+    "name": "Chlorpheniramine (CTM)",
+    "cat": "Bebas terbatas",
+    "kw": [
+      "alergi",
+      "pilek",
+      "gatal",
+      "bersin",
+      "biduran",
+      "bentol",
+      "gatal-gatal",
+      "hidung meler",
+      "flu"
+    ],
+    "dose": "Dewasa: 4 mg tiap 4–6 jam bila perlu. Maks. 24 mg/24 jam.",
+    "warn": [
+      "Menyebabkan kantuk kuat. Jangan mengemudi."
+    ],
+    "contra": [
+      "Glaukoma sudut sempit",
+      "Retensi urin",
+      "Bayi baru lahir"
+    ]
+  },
+  {
+    "name": "Povidone Iodine (Betadine)",
+    "cat": "Bebas",
+    "kw": [
+      "luka",
+      "lecet",
+      "antiseptik",
+      "gores",
+      "teriris",
+      "terjatuh",
+      "berdarah",
+      "luka luar",
+      "luka ringan",
+      "koreng",
+      "melepuh pecah"
+    ],
+    "dose": "Oleskan pada luka bersih sesuai kemasan. Hanya luar, jangan ditelan.",
+    "warn": [
+      "Hentikan jika iritasi.",
+      "Bersihkan luka dengan air mengalir/NaCl dulu sebelum dioles."
+    ],
+    "contra": [
+      "Alergi iodine",
+      "Luka dalam atau besar"
+    ]
+  },
+  {
+    "name": "Cairan NaCl 0,9% / Rivanol",
+    "cat": "Bebas",
+    "kw": [
+      "luka",
+      "cuci luka",
+      "bersihkan luka",
+      "lecet",
+      "gores",
+      "kotor",
+      "kompres luka",
+      "luka bernanah",
+      "terjatuh",
+      "pasir di luka"
+    ],
+    "dose": "Gunakan untuk membilas/membersihkan luka atau membasahi kasa steril untuk kompres luka.",
+    "warn": [
+      "Hanya pemakaian luar (untuk Rivanol).",
+      "Pastikan wadah tetap bersih/steril."
+    ],
+    "contra": [
+      "Tidak dianjurkan untuk diminum"
+    ]
+  },
+  {
+    "name": "Alkohol 70%",
+    "cat": "Bebas",
+    "kw": [
+      "steril",
+      "alat medis",
+      "termometer",
+      "pinset",
+      "gunting",
+      "bersihkan alat",
+      "disinfektan",
+      "kulit utuh"
+    ],
+    "dose": "Tuang ke kapas/kasa untuk mensterilkan alat P3K (termometer, gunting, pinset) atau kulit utuh.",
+    "warn": [
+      "Jangan dioleskan langsung pada luka terbuka (perih & merusak jaringan).",
+      "Mudah terbakar."
+    ],
+    "contra": [
+      "Luka terbuka",
+      "Area mata/mukosa"
+    ]
+  },
+  {
+    "name": "Salep/Gel Luka Bakar (Bioplacenton / Lidah Buaya)",
+    "cat": "Bebas",
+    "kw": [
+      "luka bakar",
+      "melepuh",
+      "kena knalpot",
+      "kena air panas",
+      "terbakar ringan",
+      "panas di kulit",
+      "perih terbakar",
+      "merah terbakar"
+    ],
+    "dose": "Oleskan tipis pada area luka bakar ringan setelah dialiri air mengalir suhu ruang ±10–15 menit.",
+    "warn": [
+      "Jangan oleskan pasta gigi, mentega, atau kecap pada luka bakar.",
+      "Jangan pecahkan gelembung/lepuhan."
+    ],
+    "contra": [
+      "Luka bakar luas/dalam (segera ke IGD/klinik)"
+    ]
+  },
+  {
+    "name": "Plester Luka & Kasa Steril",
+    "cat": "Alat P3K",
+    "kw": [
+      "luka",
+      "lecet",
+      "berdarah",
+      "gores",
+      "teriris",
+      "tutup luka",
+      "perban",
+      "plester",
+      "hansaplast",
+      "luka kecil",
+      "kapalan",
+      "kaki lecet"
+    ],
+    "dose": "Tutup luka yang sudah dibersihkan dan dikeringkan. Ganti plester/kasa bila basah atau kotor.",
+    "warn": [
+      "Jangan menarik plester terlalu kencang.",
+      "Pastikan area sekitar luka kering agar menempel baik."
+    ],
+    "contra": [
+      "Alergi lem perekat plester"
+    ]
+  },
+  {
+    "name": "Krim Pereda Memar / Keseleo (Thrombophob / Counterpain)",
+    "cat": "Bebas",
+    "kw": [
+      "memar",
+      "lebam",
+      "bengkak",
+      "keseleo",
+      "terkilir",
+      "otot tegang",
+      "kram",
+      "terbentur",
+      "kejedot",
+      "pegal",
+      "cedera olahraga"
+    ],
+    "dose": "Oleskan tipis pada area memar atau terkilir tanpa dipijat keras (terutama jika baru cedera).",
+    "warn": [
+      "Hanya pemakaian luar.",
+      "Untuk keseleo baru, lebih baik kompres dingin (es) terlebih dahulu."
+    ],
+    "contra": [
+      "Luka terbuka atau kulit tergores"
+    ]
+  },
+  {
+    "name": "Calamine Lotion (Bedak/Losion Gatal)",
+    "cat": "Bebas",
+    "kw": [
+      "gatal",
+      "biang keringat",
+      "digigit nyamuk",
+      "digigit serangga",
+      "ruam",
+      "kemerahan",
+      "bentol",
+      "alergi kulit",
+      "panas gatal"
+    ],
+    "dose": "Kocok dulu, oleskan secukupnya pada kulit yang gatal 3–4 kali sehari bila perlu.",
+    "warn": [
+      "Hanya pemakaian luar.",
+      "Hindari area mata dan mulut."
+    ],
+    "contra": [
+      "Luka terbuka atau bernanah"
+    ]
+  },
+  {
+    "name": "Dextromethorphan",
+    "cat": "Bebas terbatas",
+    "kw": [
+      "batuk",
+      "batuk kering",
+      "batuk gatal",
+      "tenggorokan gatal",
+      "batuk tidak berdahak",
+      "batuk terus"
+    ],
+    "dose": "Dewasa: 10–20 mg tiap 4–6 jam. Maks. 120 mg/24 jam.",
+    "warn": [
+      "Bukan untuk batuk berdahak berat."
+    ],
+    "contra": [
+      "Anak <6 tahun",
+      "Penggunaan MAOI <14 hari"
+    ]
+  },
+  {
+    "name": "Ambroxol / Guaifenesin",
+    "cat": "Bebas terbatas",
+    "kw": [
+      "batuk berdahak",
+      "batuk",
+      "dahak",
+      "lendir",
+      "batuk kental",
+      "tenggorokan berlendir",
+      "susah keluar dahak"
+    ],
+    "dose": "Guaifenesin dewasa: 200–400 mg tiap 4 jam bila perlu (maks. 2.400 mg/hari). Ikuti label kemasan.",
+    "warn": [
+      "Perbanyak minum air hangat untuk membantu mengencerkan dahak."
+    ],
+    "contra": [
+      "Alergi obat",
+      "Maag berat tanpa pengawasan"
+    ]
+  },
+  {
+    "name": "Permen Pelega Tenggorokan (Lozenge)",
+    "cat": "Bebas",
+    "kw": [
+      "sakit tenggorokan",
+      "tenggorokan gatal",
+      "serak",
+      "batuk ringan",
+      "radang tenggorokan",
+      "tenggorokan kering",
+      "susah menelan"
+    ],
+    "dose": "Hisap 1 butir perlahan tiap 2–3 jam bila perlu sesuai label kemasan.",
+    "warn": [
+      "Jangan ditelan utuh atau dikunyah.",
+      "Hati-hati risiko tersedak pada anak kecil."
+    ],
+    "contra": [
+      "Alergi kandungan menthol/pemanis tertentu"
+    ]
+  },
+  {
+    "name": "Tetes Mata Buatan (Air Mata Buatan)",
+    "cat": "Bebas",
+    "kw": [
+      "mata kering",
+      "mata perih",
+      "mata lelah",
+      "kelilipan",
+      "mata merah",
+      "gatal mata",
+      "berdebu",
+      "perih kena debu",
+      "iritasi mata"
+    ],
+    "dose": "Teteskan 1–2 tetes pada mata yang iritasi bila perlu sesuai kemasan.",
+    "warn": [
+      "Jangan menyentuh ujung botol ke mata atau tangan.",
+      "Gunakan hanya untuk iritasi ringan."
+    ],
+    "contra": [
+      "Mata nyeri hebat, gangguan penglihatan, atau keluar nanah (segera ke dokter)"
+    ]
+  },
+  {
+    "name": "Obat Flu Kombinasi (cth. Decolgen / Panadol Flu)",
+    "cat": "Bebas terbatas",
+    "kw": [
+      "flu",
+      "pilek",
+      "hidung tersumbat",
+      "hidung meler",
+      "demam",
+      "meriang",
+      "bersin",
+      "sakit kepala",
+      "pusing",
+      "badan pegal"
+    ],
+    "dose": "Dewasa: 1 tablet 3 kali sehari setelah makan. Ikuti petunjuk pada kemasan.",
+    "warn": [
+      "Dapat menyebabkan kantuk.",
+      "Hati-hati jika sudah minum paracetamol agar tidak dobel dosis."
+    ],
+    "contra": [
+      "Hipertensi berat",
+      "Gangguan jantung berat",
+      "Penyakit hati berat"
+    ]
+  },
+  {
+    "name": "Obat Anti Mabuk (Dimenhydrinate / Antimo)",
+    "cat": "Bebas terbatas",
+    "kw": [
+      "mabuk perjalanan",
+      "mual",
+      "muntah",
+      "pusing",
+      "perjalanan jauh",
+      "kliyengan",
+      "mabuk darat",
+      "mabuk laut"
+    ],
+    "dose": "Dewasa: 1 tablet (50 mg) 30 menit sebelum perjalanan. Maks. 8 tablet/24 jam.",
+    "warn": [
+      "Menyebabkan kantuk.",
+      "Jangan mengemudi setelah minum obat ini."
+    ],
+    "contra": [
+      "Alergi dimenhydrinate",
+      "Glaukoma sudut sempit"
+    ]
+  }
+]
