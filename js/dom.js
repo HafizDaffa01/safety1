@@ -175,18 +175,104 @@ if (typeof document !== "undefined") {
         : '<p class="sub">Tidak ada obat cocok di daftar label ini. Jangan tebak obat — konsultasi apoteker/dokter.</p>';
     });
 
-    // KOMPAK: auto-simpan localStorage + salin
+    // KOMPAK: form 2-stage bertahap (Cepat + Lengkap)
     const form = $("#kompakForm");
     const readKompak = () => Object.fromEntries(new FormData(form).entries());
     const renderKompak = () => { $("#kompakTanggal").textContent = new Date().toLocaleString("id-ID"); };
-    try { Object.entries(JSON.parse(localStorage.getItem("kompak") || "{}")).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; }); } catch {}
-    form.addEventListener("input", () => { try { localStorage.setItem("kompak", JSON.stringify(readKompak())); } catch {} renderKompak(); });
-    renderKompak();
-    $("#copyKompak").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(formatKompak(readKompak())); $("#copyStatus").textContent = "Tersalin ✓"; }
-      catch { $("#copyStatus").textContent = "Gagal menyalin — salin manual dari kotak bawah."; }
+    
+    // Stage state
+    let kompakStage = 1;
+    const stage1Fields = ['keluhan', 'obat', 'alergi'];
+    const stage2Fields = ['makanan', 'penyakit', 'kejadian'];
+    
+    function checkField(field) {
+      const input = form.elements[field];
+      return !!input && input.value && input.value.trim().length > 0;
+    }
+    function checkStage(stage) {
+      const fields = stage === 1 ? stage1Fields : stage2Fields;
+      return fields.every(f => checkField(f));
+    }
+    
+    function showStage(n) {
+      kompakStage = n;
+      const s1 = $("#kompakStage1"), s2 = $("#kompakStage2");
+      if (n === 1) {
+        s1.classList.remove('hidden');
+        s2.classList.add('hidden');
+        $("#kompakProgStage").textContent = "1";
+        $("#kompakNext1").disabled = false;
+        $("#kompakNext1").classList.remove('hidden');
+        $("#kompakNext2").classList.add('hidden');
+      } else {
+        s1.classList.add('hidden');
+        s2.classList.remove('hidden');
+        $("#kompakProgStage").textContent = "2";
+        $("#kompakNext1").classList.add('hidden');
+        $("#kompakNext2").disabled = false;
+        $("#kompakNext2").classList.remove('hidden');
+        form.elements['makanan'].focus();
+      }
+      updateCetakButton();
+    }
+    
+    function updateCetakButton() {
+      const allFilled = checkStage(1) && checkStage(2);
+      $("#printKompak").disabled = !allFilled;
+      $("#kompakStatus").textContent = allFilled
+        ? "Semua field terisi. Tekan Cetak."
+        : "Isi semua field untuk mengaktifkan Cetak.";
+    }
+    
+    // Init data from localStorage
+    try {
+      Object.entries(JSON.parse(localStorage.getItem("kompak") || "{}")).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
+    } catch {}
+    const storedStage = localStorage.getItem('kompakStage');
+    if (storedStage && parseInt(storedStage) === 2 && checkStage(1)) {
+      showStage(2);
+    } else {
+      showStage(1);
+    }
+    
+    // field input -> auto-save + check completeness
+    form.addEventListener("input", () => {
+      try { localStorage.setItem("kompak", JSON.stringify(readKompak())); localStorage.setItem('kompakStage', kompakStage); } catch {}
+      renderKompak();
+      updateCetakButton();
     });
-    $("#clearKompak").addEventListener("click", () => { form.reset(); localStorage.removeItem("kompak"); renderKompak(); $("#copyStatus").textContent = ""; });
+    
+    // Tombol Lanjut (Stage 1 -> Stage 2)
+    $("#kompakNext1").addEventListener("click", () => { if (checkStage(1)) showStage(2); });
+    
+    // Tombol Selesai (Stage 2 selesai, simpan data)
+    $("#kompakNext2").addEventListener("click", () => {
+      if (checkStage(1) && checkStage(2)) {
+        localStorage.setItem('kompakData', JSON.stringify(readKompak()));
+        $("#kompakStatus").textContent = "Data lengkap! Tekan Cetak untuk surah serah terima.";
+      }
+    });
+    
+    // Tombol Cetak / PDF (aktif hanya jika semua field terisi)
+    $("#printKompak").addEventListener("click", () => {
+      if (!checkStage(1) || !checkStage(2)) return;
+      renderKompak();
+      try {
+        if (typeof window.print === "function") { window.print(); return; }
+      } catch (err) { /* fallback ke popup */ }
+      showKompakFallback(formatKompak(readKompak()));
+    });
+    
+    // Tombol Bersihkan
+    $("#clearKompak").addEventListener("click", () => {
+      form.reset();
+      showStage(1);
+      localStorage.removeItem("kompak");
+      localStorage.removeItem('kompakStage');
+      localStorage.removeItem('kompakData');
+      $("#kompakStatus").textContent = "";
+    });
+    
     const showKompakFallback = (text) => {
       const ov = document.createElement("div");
       ov.className = "kompak-fallback";
@@ -200,13 +286,6 @@ if (typeof document !== "undefined") {
       ov.appendChild(box);
       document.body.appendChild(ov);
     };
-    $("#printKompak").addEventListener("click", () => {
-      renderKompak();
-      try {
-        if (typeof window.print === "function") { window.print(); return; }
-      } catch (err) { /* fallback ke popup */ }
-      showKompakFallback(formatKompak(readKompak()));
-    });
   }
 
   async function loadData() {
