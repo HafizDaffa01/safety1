@@ -10,7 +10,11 @@ Versi ini sengaja simpel: **pure HTML/CSS/JS, tanpa framework dan tanpa build.**
 |---|---|
 | `index.html` | Struktur halaman & tab (Triase, RJP, Luka, Obat, KOMPAK, Info) |
 | `style.css` | Styling, target sentuh besar, fokus yang terlihat |
-| `app.js` | Logika: triase ASNT, metronom 110 BPM (Web Audio lookahead), panduan luka, ObatPedia, KOMPAK |
+| `js/logika.js` | Logika murni: triase ASNT, format KOMPAK, latihan skenario (dapat diuji Node) |
+| `js/dom.js` | Wiring DOM: tab, event listener, metronom Web Audio, ObatPedia, panduan luka |
+| `data/meds.json` | Katalog obat (ObatPedia) |
+| `data/wound.json` | Panduan luka statis |
+| `sw.js` | Service worker untuk offline |
 
 ## Menjalankan
 

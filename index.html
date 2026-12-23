@@ -211,7 +211,7 @@ w<!doctype html>
     <h2 id="h-info">Info</h2>
     <div class="box">
       <h3>Prinsip Safety1</h3>
-      <p>“Deterministik &amp; offline.” Jalur kritis — triase, cek napas, RJP 112, KOMPAK — berjalan tanpa AI, jaringan, atau API key. Versi ini sengaja hanya empat file vanilla agar bisa dijelaskan baris per baris di Q&amp;A; panduan luka statis membuka Burn Timer langsung.</p>
+      <p>“Deterministik &amp; offline.” Jalur kritis — triase, cek napas, RJP 112, KOMPAK — berjalan tanpa AI, jaringan, atau API key. Versi ini sengajat vanilla (tanpa framework dan tanpa build): logika murni di `js/logika.js`, wiring DOM di `js/dom.js`, katalog obat & panduan luka di `data/*.json`.</p>
       <h3>Yang sengaja tidak ada di versi simpel</h3>
       <ul>
         <li>Peta gempa BMKG (butuh jaringan; versi ini offline-first).</li>
@@ -219,7 +219,7 @@ w<!doctype html>
       <h3>Disclaimer</h3>
       <p>Alat bantu P3K untuk orang awam, bukan pengganti diagnosis/penanganan tenaga medis. Jika ragu, hubungi <a href="tel:112">112</a> dan ikuti instruksi operator. Sumber obat: label kemasan (BPOM), verifikasi ulang dengan apoteker.</p>
       <h3>Menjalankan</h3>
-      <p><code>python3 -m http.server 8000</code> lalu buka <code>http://localhost:8000</code>. File: <code>index.html · style.css · app.js</code>.</p>
+      <p><code>python3 -m http.server 8000</code> lalu buka <code>http://localhost:8000</code>. File: <code>index.html · style.css · js/logika.js · js/dom.js · data/*.json · sw.js</code>.</p>
 
     </div>
   </section>
