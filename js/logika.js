@@ -45,3 +45,16 @@ function gradeLatihan(kasus, jawaban) {
 }
 
 if (typeof module !== "undefined") module.exports = { evaluateAsnt, formatKompak, detectRedFlag, LATIHAN_CASES, urutanLatihan, gradeLatihan };
+
+// Browser: expose global bindings untuk js/dom.js yang menggunakannya
+if (typeof document !== "undefined") {
+  window.RED_FLAGS = RED_FLAGS;
+  window.norm = norm;
+  window.detectRedFlag = detectRedFlag;
+  window.evaluateAsnt = evaluateAsnt;
+  window.KOMPAK_LABELS = KOMPAK_LABELS;
+  window.formatKompak = formatKompak;
+  window.LATIHAN_CASES = LATIHAN_CASES;
+  window.urutanLatihan = urutanLatihan;
+  window.gradeLatihan = gradeLatihan;
+}
