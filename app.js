@@ -240,21 +240,7 @@ if (typeof document !== "undefined") {
   // KOMPAK: auto-simpan localStorage + salin
   const form = $("#kompakForm");
   const readKompak = () => Object.fromEntries(new FormData(form).entries());
-  const renderKompak = () => {
-    const d = readKompak();
-    const body = $("#kompakSheetBody");
-    body.replaceChildren();
-    KOMPAK_LABELS.forEach(([k, label]) => {
-      const row = document.createElement("div"); row.className = "kompak-row";
-      const dt = document.createElement("span"); dt.className = "kompak-label"; dt.textContent = label;
-      const dd = document.createElement("span"); dd.className = "kompak-value";
-      const v = (d[k] || "").trim();
-      dd.textContent = v || "—";
-      if (!v) dd.classList.add("is-empty");
-      row.append(dt, dd); body.appendChild(row);
-    });
-    $("#kompakTanggal").textContent = new Date().toLocaleString("id-ID");
-  };
+  const renderKompak = () => { $("#kompakTanggal").textContent = new Date().toLocaleString("id-ID"); };
   try { Object.entries(JSON.parse(localStorage.getItem("kompak") || "{}")).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; }); } catch {}
   form.addEventListener("input", () => { try { localStorage.setItem("kompak", JSON.stringify(readKompak())); } catch {} renderKompak(); });
   renderKompak();
@@ -263,6 +249,25 @@ if (typeof document !== "undefined") {
     catch { $("#copyStatus").textContent = "Gagal menyalin — salin manual dari kotak bawah."; }
   });
   $("#clearKompak").addEventListener("click", () => { form.reset(); localStorage.removeItem("kompak"); renderKompak(); $("#copyStatus").textContent = ""; });
-  $("#printKompak").addEventListener("click", () => { renderKompak(); window.print(); });
+  const showKompakFallback = (text) => {
+    const ov = document.createElement("div");
+    ov.className = "kompak-fallback";
+    const box = document.createElement("div");
+    box.innerHTML =
+      "<h3>KETIDAKAN CETAK KOMPAK</h3>" +
+      "<p>Pop-up ini berisi ringkasan KOMPAK sebagai fallback.</p>" +
+      "<pre>" + text.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</pre>" +
+      "<button type=\"button\">Tutup</button>";
+    box.querySelector("button").addEventListener("click", () => ov.remove());
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+  };
+  $("#printKompak").addEventListener("click", () => {
+    renderKompak();
+    try {
+      if (typeof window.print === "function") { window.print(); return; }
+    } catch (err) { /* fallback ke popup */ }
+    showKompakFallback(formatKompak(readKompak()));
+  });
 
 }
