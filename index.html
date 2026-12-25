@@ -189,29 +189,19 @@
         <div class="kompak-meta"><span id="kompakTanggal">—</span><span class="kompak-112">112</span></div>
       </div>
       <div class="kompak-body">
-        <div id="kompakStage1">
-          <label class="kompak-row"><span class="kompak-label">Keluhan</span><input name="keluhan" placeholder="Cth: nyeri perut sejak tadi pagi" autocomplete="off"></label>
-          <label class="kompak-row"><span class="kompak-label">Obat</span><input name="obat" placeholder="Nama &amp; jam minum" autocomplete="off"></label>
-          <label class="kompak-row"><span class="kompak-label">Alergi</span><input name="alergi" placeholder="Obat / makanan" autocomplete="off"></label>
-        </div>
-        <div id="kompakStage2" hidden>
-          <label class="kompak-row"><span class="kompak-label">Makanan</span><input name="makanan" placeholder="Apa &amp; jam berapa" autocomplete="off"></label>
-          <label class="kompak-row"><span class="kompak-label">Penyakit</span><input name="penyakit" placeholder="Cth: asma, diabetes" autocomplete="off"></label>
-          <label class="kompak-row"><span class="kompak-label">Kejadian</span><input name="kejadian" placeholder="Kronologi singkat" autocomplete="off"></label>
-        </div>
+        <label class="kompak-row"><span class="kompak-label">Keluhan</span><input name="keluhan" placeholder="Cth: nyeri perut sejak tadi pagi" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">Obat</span><input name="obat" placeholder="Nama &amp; jam minum" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">Makanan</span><input name="makanan" placeholder="Apa &amp; jam berapa" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">Penyakit</span><input name="penyakit" placeholder="Cth: asma, diabetes" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">Alergi</span><input name="alergi" placeholder="Obat / makanan" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">Kejadian</span><input name="kejadian" placeholder="Kronologi singkat" autocomplete="off"></label>
       </div>
       <p class="kompak-foot">Diserahkan kepada petugas penerima. Bila kondisi memburuk, hubungi 112 dan ikuti instruksi operator.</p>
     </form>
     <div class="row">
-      <button type="button" id="kompakNext1" class="primary-btn" disabled>➡ Lanjut</button>
-      <button type="button" id="kompakNext2" class="primary-btn" disabled hidden>✅ Selesai</button>
       <button type="button" id="printKompak" class="ghost-btn" disabled>Cetak / PDF</button>
       <button type="button" id="clearKompak" class="ghost-btn">Bersihkan</button>
       <span id="kompakStatus" class="sub" aria-live="polite"></span>
-    </div>
-
-    <div class="kompak-progress">
-      <span id="kompakProgStage">1</span> / 2
     </div>
   </section>
 

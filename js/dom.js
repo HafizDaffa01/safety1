@@ -175,104 +175,40 @@ if (typeof document !== "undefined") {
         : '<p class="sub">Tidak ada obat cocok di daftar label ini. Jangan tebak obat — konsultasi apoteker/dokter.</p>';
     });
 
-    // KOMPAK: form 2-stage bertahap (Cepat + Lengkap)
+    // KOMPAK: 1 halaman — auto-simpan, cetak aktif saat semua field terisi
     const form = $("#kompakForm");
     const readKompak = () => Object.fromEntries(new FormData(form).entries());
     const renderKompak = () => { $("#kompakTanggal").textContent = new Date().toLocaleString("id-ID"); };
-    
-    // Stage state
-    let kompakStage = 1;
-    const stage1Fields = ['keluhan', 'obat', 'alergi'];
-    const stage2Fields = ['makanan', 'penyakit', 'kejadian'];
-    
-    function checkField(field) {
-      const input = form.elements[field];
-      return !!input && input.value && input.value.trim().length > 0;
+
+    // Isi ulang dari localStorage
+    try { Object.entries(JSON.parse(localStorage.getItem("kompak") || "{}")).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; }); } catch {}
+
+    const kompakLengkap = () => Object.values(readKompak()).every((v) => (v || "").trim().length > 0);
+    function updateCetak() {
+      const siap = kompakLengkap();
+      $("#printKompak").disabled = !siap;
+      $("#kompakStatus").textContent = siap ? "Semua field terisi. Tekan Cetak." : "Isi semua field untuk mengaktifkan Cetak.";
     }
-    function checkStage(stage) {
-      const fields = stage === 1 ? stage1Fields : stage2Fields;
-      return fields.every(f => checkField(f));
-    }
-    
-    function showStage(n) {
-      kompakStage = n;
-      const s1 = $("#kompakStage1"), s2 = $("#kompakStage2");
-      if (n === 1) {
-        s1.classList.remove('hidden');
-        s2.classList.add('hidden');
-        $("#kompakProgStage").textContent = "1";
-        $("#kompakNext1").disabled = false;
-        $("#kompakNext1").classList.remove('hidden');
-        $("#kompakNext2").classList.add('hidden');
-      } else {
-        s1.classList.add('hidden');
-        s2.classList.remove('hidden');
-        $("#kompakProgStage").textContent = "2";
-        $("#kompakNext1").classList.add('hidden');
-        $("#kompakNext2").disabled = false;
-        $("#kompakNext2").classList.remove('hidden');
-        form.elements['makanan'].focus();
-      }
-      updateCetakButton();
-    }
-    
-    function updateCetakButton() {
-      const allFilled = checkStage(1) && checkStage(2);
-      $("#printKompak").disabled = !allFilled;
-      $("#kompakStatus").textContent = allFilled
-        ? "Semua field terisi. Tekan Cetak."
-        : "Isi semua field untuk mengaktifkan Cetak.";
-    }
-    
-    // Init data from localStorage
-    try {
-      Object.entries(JSON.parse(localStorage.getItem("kompak") || "{}")).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
-    } catch {}
-    const storedStage = localStorage.getItem('kompakStage');
-    if (storedStage && parseInt(storedStage) === 2 && checkStage(1)) {
-      showStage(2);
-    } else {
-      showStage(1);
-    }
-    
-    // field input -> auto-save + check completeness
-    form.addEventListener("input", () => {
-      try { localStorage.setItem("kompak", JSON.stringify(readKompak())); localStorage.setItem('kompakStage', kompakStage); } catch {}
-      renderKompak();
-      updateCetakButton();
-    });
-    
-    // Tombol Lanjut (Stage 1 -> Stage 2)
-    $("#kompakNext1").addEventListener("click", () => { if (checkStage(1)) showStage(2); });
-    
-    // Tombol Selesai (Stage 2 selesai, simpan data)
-    $("#kompakNext2").addEventListener("click", () => {
-      if (checkStage(1) && checkStage(2)) {
-        localStorage.setItem('kompakData', JSON.stringify(readKompak()));
-        $("#kompakStatus").textContent = "Data lengkap! Tekan Cetak untuk surah serah terima.";
-      }
-    });
-    
-    // Tombol Cetak / PDF (aktif hanya jika semua field terisi)
+
+    form.addEventListener("input", () => { try { localStorage.setItem("kompak", JSON.stringify(readKompak())); } catch {} renderKompak(); updateCetak(); });
+
     $("#printKompak").addEventListener("click", () => {
-      if (!checkStage(1) || !checkStage(2)) return;
+      if (!kompakLengkap()) return;
       renderKompak();
-      try {
-        if (typeof window.print === "function") { window.print(); return; }
-      } catch (err) { /* fallback ke popup */ }
+      try { if (typeof window.print === "function") { window.print(); return; } } catch (err) { /* fallback ke popup */ }
       showKompakFallback(formatKompak(readKompak()));
     });
-    
-    // Tombol Bersihkan
+
     $("#clearKompak").addEventListener("click", () => {
       form.reset();
-      showStage(1);
       localStorage.removeItem("kompak");
-      localStorage.removeItem('kompakStage');
-      localStorage.removeItem('kompakData');
-      $("#kompakStatus").textContent = "";
+      renderKompak();
+      updateCetak();
     });
-    
+
+    renderKompak();
+    updateCetak();
+
     const showKompakFallback = (text) => {
       const ov = document.createElement("div");
       ov.className = "kompak-fallback";
