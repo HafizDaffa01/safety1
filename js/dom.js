@@ -235,4 +235,9 @@ if (typeof document !== "undefined") {
   }
 
   loadData();
+
+  // Daftarkan service worker untuk offline (hanya via HTTP, bukan file://)
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 }
