@@ -9,16 +9,13 @@ button{cursor:pointer;transition:background-color .15s ease,border-color .15s ea
 .visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .topbar{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:16px 20px;width:min(430px,calc(100% - 24px));margin:12px auto 0;color:#fff;border-radius:0;background:radial-gradient(520px 220px at 88% -30%,rgb(220 38 38/.38),transparent 62%),linear-gradient(135deg,#0F172A,#1E3A5F);box-shadow:0 10px 28px rgb(15 23 42/.22)}
 .topbar :focus-visible{outline-color:#FBBF24}
-h1 svg,.kompak-brand svg{background:var(--red);border-radius:0;padding:6px;width:36px;height:36px;flex-shrink:0}
+h1 svg{background:var(--red);border-radius:0;padding:6px;width:36px;height:36px;flex-shrink:0}
 h1{margin:0;font-size:1.375rem;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:.5rem}
 h2{margin:.2rem 0;font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
 h3{margin:.2rem 0;font-size:1.125rem;font-weight:650}
 .sub{color:var(--muted);font-size:.9rem;margin:.2rem 0}
 .topbar p{color:#CBD5E1;font-size:.9rem;margin:.2rem 0}
-.badge,.tag{font-weight:700;font-size:.72rem;line-height:1.4;text-transform:uppercase;letter-spacing:.06em}
-.badge{border:1px solid rgb(255 255 255/.28);background:rgb(255 255 255/.10);color:#fff;border-radius:0;padding:.3rem .7rem;white-space:nowrap}
-.badge.off{color:#fff;background:var(--red);border-color:var(--red)}
-.tag{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:0;padding:.1rem .5rem;font-size:.68rem}
+.tag{font-weight:700;font-size:.68rem;line-height:1.4;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:0;padding:.1rem .5rem}
 .top-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .call112{background:var(--red);color:#fff!important;text-decoration:none;font-weight:700;border-radius:0;padding:.5rem .9rem;min-height:48px;display:inline-flex;align-items:center}
 .call112:hover{background:var(--red-hover)}
@@ -64,29 +61,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .rjp-ring.paused::before{animation:none;opacity:.35}
 @keyframes rjpPulse{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.12);opacity:0}}
 #beatCount{font-size:2rem;font-variant-numeric:tabular-nums}
-.lat-progress{height:8px;border-radius:0;background:#E2E8F0;overflow:hidden;margin:10px 0}
-.lat-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:0;transition:width .35s ease}
 fieldset label{display:flex;gap:8px;align-items:center;min-height:44px}
-input[type=search],form label input{flex:1;min-width:200px;min-height:48px;border-radius:0;border:1px solid var(--line);background:#EFEDE6;color:var(--text);padding:10px 12px;font:inherit}
-form label{display:block;margin:12px 0;font-weight:600}
-form label input{display:block;width:100%;margin-top:6px}
+input[type=search]{flex:1;min-width:200px;min-height:48px;border-radius:0;border:1px solid var(--line);background:#EFEDE6;color:var(--text);padding:10px 12px;font:inherit}
 .med-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 3px rgb(15 23 42/.06);padding:16px;margin:12px 0}
 .med-card h3{margin-bottom:2px}
-.kompak-sheet{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:0;box-shadow:0 8px 24px rgb(15 23 42/.10);padding:22px;margin:12px 0}
-.kompak-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--text);padding-bottom:12px;margin-bottom:6px}
-.kompak-brand{display:flex;gap:10px;align-items:center}
-.kompak-brand strong{display:block;font-size:1.375rem;font-weight:800;letter-spacing:.04em;line-height:1.1}
-.kompak-brand span{color:var(--muted);font-size:.82rem}
-.kompak-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:.78rem;color:var(--muted);text-align:right}
-.kompak-112{background:var(--red);color:#fff;font-weight:800;font-size:.8rem;padding:2px 10px;border-radius:0}
-.kompak-body{display:flex;flex-direction:column}
-.kompak-row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start;margin:0}
-.kompak-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
-.kompak-row{cursor:text}
-.kompak-row:focus-within{background:#F7F3EA}
-.kompak-row input{min-width:0;width:100%;min-height:36px;margin:0;background:transparent;border:none;border-radius:0;color:var(--text);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:2px 4px}
-.kompak-row input::placeholder{color:var(--muted)}
-.kompak-foot{margin:14px 0 0;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 output{font:700 1.05rem ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--red);background:var(--panel);border:1px solid var(--line);border-radius:0;padding:2px 10px}
 #burnClock{font-size:1.8rem}
 footer{text-align:center;color:var(--muted);background:var(--panel);border-top:1px solid var(--line);padding:16px;margin-bottom:96px}
@@ -100,20 +78,3 @@ main{overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);bord
 footer{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{
-@page{margin:12mm}
-body{background:#fff!important;display:block;min-height:auto;height:auto;overflow:visible}
-body::before{display:none}
-body *{visibility:hidden}
-main{overflow:visible!important}
-.kompak-sheet,.kompak-sheet *{visibility:visible}
-.kompak-sheet{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none;border:none;border-top:6px solid var(--red);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-
-.kompak-fallback{position:fixed;inset:0;z-index:9999;background:rgb(15 23 42/.75);display:flex;align-items:center;justify-content:center;padding:16px}
-.kompak-fallback>div{background:var(--panel);border:1px solid var(--line);border-radius:0;max-width:430px;width:100%;padding:18px;box-shadow:0 12px 40px rgb(0 0 0/.4)}
-.kompak-fallback h3{margin:0 0 6px;font-size:1.1rem}
-.kompak-fallback pre{background:#26313F;color:#E2E8F0;padding:12px;white-space:pre-wrap;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:0;overflow-wrap:anywhere}
-.kompak-fallback button{margin-top:12px;background:var(--red);color:#fff;border:none;border-radius:0;padding:8px 16px;font:inherit;cursor:pointer}
-
-#kompakStatus{margin-top:8px;display:block;text-align:center}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safety1 — P3K Sekolah</title>
-<meta name="description" content="Triase ASNT, metronom RJP 110 BPM, panduan luka, ObatPedia, form KOMPAK, dan latihan skenario. Pure HTML/CSS/JS, bisa offline.">
+<meta name="description" content="Triase ASNT, metronom RJP 110 BPM, panduan luka + Burn Timer, dan ObatPedia. Pure HTML/CSS/JS, tanpa AI.">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='0' fill='%23DC2626'/%3E%3Cpath d='M42 12h16v30h30v16H58v30H42V58H12V42h30z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -15,10 +15,9 @@
 <header class="topbar">
   <div>
     <h1><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg> Safety1</h1>
-    <p>P3K sekolah &amp; rumah — offline, tanpa AI.</p>
+    <p>P3K sekolah &amp; rumah — tanpa AI.</p>
   </div>
   <div class="top-actions">
-    <span id="offlineBadge" class="badge" role="status">Online</span>
     <a class="call112" href="tel:112" aria-label="Telepon darurat 112">112</a>
   </div>
 </header>
@@ -26,11 +25,8 @@
 <nav class="tabs" aria-label="Modul Safety1">
   <button type="button" data-tab="triase" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5 6 4-12 2.5 6H21"/></svg><span>Triase</span></button>
   <button type="button" data-tab="rjp" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg><span>RJP</span></button>
-  <button type="button" data-tab="latihan" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>Latihan</span></button>
   <button type="button" data-tab="luka" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>Luka</span></button>
   <button type="button" data-tab="obat" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(45 12 12)"/><path d="M9 15l6-6"/></svg><span>Obat</span></button>
-  <button type="button" data-tab="kompak" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6"/></svg><span>KOMPAK</span></button>
-  <button type="button" data-tab="info" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg><span>Info</span></button>
 </nav>
 
 <main id="konten">
@@ -77,7 +73,7 @@
         <button type="button" id="metronomeBtn" class="danger-btn big">▶ Mulai metronom</button>
         <button type="button" id="metronomeReset" class="ghost-btn">↺ Reset</button>
       </div>
-      <p class="sub">Suara dijadwalkan ke depan dengan Web Audio (lookahead scheduler), bukan kejutan <code>setInterval</code> — jadi tempo tetap ajeg walau tab sibuk.</p>
+      <p class="sub">Satu ketukan tiap <code>60 ÷ 110 = 0,545 dtk</code> (545 ms): bunyi beep + lingkaran kedip bersamaan.</p>
     </div>
     <ol class="steps">
       <li>Pastikan area aman untuk penolong dan korban.</li>
@@ -88,54 +84,10 @@
     </ol>
   </section>
 
-  <!-- LATIHAN -->
-  <section data-panel="latihan" aria-labelledby="h-latihan" hidden>
-    <h2 id="h-latihan">Latihan Skenario</h2>
-    <p class="sub">Tiga kasus latihan tanpa jaringan. Pilih respons korban, cek napas bila diminta, lalu pilih tindakanmu.</p>
-    <button type="button" id="latihanStart" class="danger-btn big">▶ Mulai latihan</button>
-
-    <div id="latihanBox" class="box" hidden>
-      <h3 id="latihanJudul">Kasus 1 dari 3</h3>
-      <p id="latihanTeks"></p>
-      <div class="lat-progress" aria-hidden="true"><span id="latihanProgressBar"></span></div>
-      <p class="row"><output id="latihanTimer" aria-label="Waktu latihan">00:00</output><output id="latihanSkor">Skor: 0/0</output></p>
-      <div class="grid2" id="latihanLevels" role="group" aria-label="Respons korban">
-        <button type="button" data-level="awas" aria-pressed="false"><span class="chip chip-awas" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><strong>Awas</strong><small>Sadar dan responsif</small></button>
-        <button type="button" data-level="suara" aria-pressed="false"><span class="chip chip-suara" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><strong>Suara</strong><small>Merespons suara</small></button>
-        <button type="button" data-level="nyeri" aria-pressed="false"><span class="chip chip-nyeri" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span><strong>Nyeri</strong><small>Hanya merespons nyeri</small></button>
-        <button type="button" data-level="tidak_respon" aria-pressed="false"><span class="chip chip-tidak" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><strong>Tidak Respon</strong><small>Tidak merespons sama sekali</small></button>
-      </div>
-      <div id="latihanNapas" class="box warn" hidden>
-        <h3>Cek napas korban</h3>
-        <p class="sub">Amati dada selama 10 detik. Jika ragu, anggap napas tidak normal.</p>
-        <div class="grid2">
-          <button type="button" id="latihanNapasNormal" class="ok-btn">Napas normal</button>
-          <button type="button" id="latihanNapasAbnormal" class="danger-btn">Tidak bernapas normal / ragu</button>
-        </div>
-      </div>
-      <div id="latihanTindakan" class="box" hidden>
-        <h3>Tindakan yang kamu pilih</h3>
-        <div class="grid2">
-          <button type="button" class="pick" data-action="pantau"><strong>Pantau saja, tidak perlu 112 sekarang</strong></button>
-          <button type="button" class="pick" data-action="recovery112"><strong>Hubungi 112 + posisi pemulihan</strong></button>
-          <button type="button" class="pick" data-action="cpr112"><strong>Hubungi 112 + mulai RJP 110 BPM</strong></button>
-        </div>
-      </div>
-      <p id="latihanFeedback" aria-live="polite"></p>
-      <button type="button" id="latihanBerikutnya" class="primary-btn" hidden>Kasus berikutnya</button>
-    </div>
-
-    <div id="latihanHasil" class="box" hidden>
-      <h3>Hasil latihan</h3>
-      <p id="latihanRingkasan" aria-live="polite"></p>
-      <button type="button" id="latihanUlang" class="primary-btn">↺ Ulangi latihan</button>
-    </div>
-  </section>
-
   <!-- LUKA -->
   <section data-panel="luka" aria-labelledby="h-luka" hidden>
     <h2 id="h-luka">Panduan Luka</h2>
-    <p class="sub">Panduan statis selalu bisa dibuka, termasuk offline. Cek tanda bahaya dulu.</p>
+    <p class="sub">Panduan statis, tanpa jaringan. Cek tanda bahaya dulu.</p>
 
     <fieldset class="box">
       <legend>Tanda bahaya (red flag)</legend>
@@ -161,70 +113,23 @@
         <button type="button" id="burnBtn" class="primary-btn">▶ Mulai</button>
         <button type="button" id="burnReset" class="ghost-btn">↺ Reset</button>
       </div>
+      <p id="burnDone" class="alert" hidden>20 menit selesai. Jika belum membaik, hubungi 112.</p>
     </div>
   </section>
 
   <!-- OBAT -->
   <section data-panel="obat" aria-labelledby="h-obat" hidden>
     <h2 id="h-obat">ObatPedia</h2>
-    <p class="sub">Info obat bebas dari label kemasan — bukan resep. Tulis keluhanmu, misalnya “demam” atau “nyeri dada”.</p>
-    <form id="medForm" class="row">
-      <label class="visually-hidden" for="medQuery">Keluhan</label>
-      <input id="medQuery" type="search" placeholder="Keluhan… cth: demam, batuk, diare" autocomplete="off">
-      <button type="submit" class="primary-btn">Cari</button>
-    </form>
-    <div id="medResult" aria-live="polite"></div>
-  </section>
-
-  <!-- KOMPAK -->
-  <section data-panel="kompak" aria-labelledby="h-kompak" hidden>
-    <h2 id="h-kompak">Form KOMPAK</h2>
-    <p class="sub">Serah terima ke petugas: <strong>K</strong>eluhan, <strong>O</strong>bat, <strong>M</strong>akanan, <strong>P</strong>enyakit, <strong>A</strong>lergi, <strong>K</strong>ejadian. Isi langsung pada lembar di bawah ini — tersimpan otomatis di perangkat ini dan bisa dicetak untuk diserahkan.</p>
-    <form id="kompakForm" class="kompak-sheet">
-      <div class="kompak-head">
-        <div class="kompak-brand">
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
-          <div><strong>KOMPAK</strong><span>Form Serah Terima · Safety1 P3K</span></div>
-        </div>
-        <div class="kompak-meta"><span id="kompakTanggal">—</span><span class="kompak-112">112</span></div>
-      </div>
-      <div class="kompak-body">
-        <label class="kompak-row"><span class="kompak-label">Keluhan</span><input name="keluhan" placeholder="Cth: nyeri perut sejak tadi pagi" autocomplete="off"></label>
-        <label class="kompak-row"><span class="kompak-label">Obat</span><input name="obat" placeholder="Nama &amp; jam minum" autocomplete="off"></label>
-        <label class="kompak-row"><span class="kompak-label">Makanan</span><input name="makanan" placeholder="Apa &amp; jam berapa" autocomplete="off"></label>
-        <label class="kompak-row"><span class="kompak-label">Penyakit</span><input name="penyakit" placeholder="Cth: asma, diabetes" autocomplete="off"></label>
-        <label class="kompak-row"><span class="kompak-label">Alergi</span><input name="alergi" placeholder="Obat / makanan" autocomplete="off"></label>
-        <label class="kompak-row"><span class="kompak-label">Kejadian</span><input name="kejadian" placeholder="Kronologi singkat" autocomplete="off"></label>
-      </div>
-      <p class="kompak-foot">Diserahkan kepada petugas penerima. Bila kondisi memburuk, hubungi 112 dan ikuti instruksi operator.</p>
-    </form>
+    <p class="sub">Info obat bebas dari label kemasan — bukan resep. Tulis keluhan atau nama obat, misalnya “demam” atau “paracetamol”.</p>
     <div class="row">
-      <button type="button" id="printKompak" class="ghost-btn" disabled>Cetak / PDF</button>
-      <button type="button" id="clearKompak" class="ghost-btn">Bersihkan</button>
-      <span id="kompakStatus" class="sub" aria-live="polite"></span>
+      <label class="visually-hidden" for="medQuery">Keluhan</label>
+      <input id="medQuery" type="search" placeholder="Keluhan / nama obat… cth: demam, batuk, paracetamol" autocomplete="off">
     </div>
-  </section>
-
-  <!-- INFO -->
-  <section data-panel="info" aria-labelledby="h-info" hidden>
-    <h2 id="h-info">Info</h2>
-    <div class="box">
-      <h3>Prinsip Safety1</h3>
-      <p>“Deterministik &amp; offline.” Jalur kritis — triase, cek napas, RJP 112, KOMPAK — berjalan tanpa AI, jaringan, atau API key. Versi ini sengajat vanilla (tanpa framework dan tanpa build): logika murni di <code>js/logika.js</code>, wiring DOM di <code>js/dom.js</code>, katalog obat & panduan luka di <code>data/*.json</code>.</p>
-      <h3>Yang sengaja tidak ada di versi simpel</h3>
-      <ul>
-        <li>Peta gempa BMKG (butuh jaringan; versi ini offline-first).</li>
-      </ul>
-      <h3>Disclaimer</h3>
-      <p>Alat bantu P3K untuk orang awam, bukan pengganti diagnosis/penanganan tenaga medis. Jika ragu, hubungi <a href="tel:112">112</a> dan ikuti instruksi operator. Sumber obat: label kemasan (BPOM), verifikasi ulang dengan apoteker.</p>
-      <h3>Menjalankan</h3>
-      <p><code>python3 -m http.server 8000</code> lalu buka <code>http://localhost:8000</code>. File: <code>index.html · style.css · js/logika.js · js/dom.js · data/*.json · sw.js</code>.</p>
-
-    </div>
+    <div id="medResult" aria-live="polite"></div>
   </section>
 </main>
 
-<footer><p>Safety1 · 112 darurat · 119 ambulans (coba 112 dulu)</p></footer>
+<footer><p>Safety1 · 112 darurat · Alat bantu P3K untuk orang awam, bukan pengganti tenaga medis.</p></footer>
 <script src="js/logika.js"></script>
 <script src="js/dom.js"></script>
 </body>
