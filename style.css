@@ -67,6 +67,23 @@ input[type=search]{flex:1;min-width:200px;min-height:48px;border-radius:0;border
 .med-card h3{margin-bottom:2px}
 output{font:700 1.05rem ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--red);background:var(--panel);border:1px solid var(--line);border-radius:0;padding:2px 10px}
 #burnClock{font-size:1.8rem}
+.kompak-sheet{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:0;box-shadow:0 8px 24px rgb(15 23 42/.10);padding:22px;margin:12px 0}
+.kompak-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--text);padding-bottom:12px;margin-bottom:6px}
+.kompak-brand{display:flex;gap:10px;align-items:center}
+.kompak-brand svg{background:var(--red);border-radius:0;padding:6px;width:36px;height:36px;flex-shrink:0}
+.kompak-brand strong{display:block;font-size:1.375rem;font-weight:800;letter-spacing:.04em;line-height:1.1}
+.kompak-brand span{color:var(--muted);font-size:.82rem}
+.kompak-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:.78rem;color:var(--muted);text-align:right}
+.kompak-112{background:var(--red);color:#fff;font-weight:800;font-size:.8rem;padding:2px 10px;border-radius:0}
+.kompak-body{display:flex;flex-direction:column}
+.kompak-row{display:grid;grid-template-columns:1fr;gap:4px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start;margin:0}
+.kompak-row{cursor:text}
+.kompak-row:focus-within{background:#F7F3EA}
+.kompak-label{font-size:.78rem;font-weight:700;color:var(--text)}
+.kompak-row input{min-width:0;width:100%;min-height:36px;margin:0;background:transparent;border:none;border-radius:0;color:var(--text);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:2px 4px}
+.kompak-row input::placeholder{color:var(--muted)}
+.kompak-foot{margin:14px 0 0;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+#kompakStatus{margin-top:8px;display:block;text-align:center}
 footer{text-align:center;color:var(--muted);background:var(--panel);border-top:1px solid var(--line);padding:16px;margin-bottom:96px}
 footer p{margin:0}
 @media(min-width:480px){
@@ -78,3 +95,9 @@ main{overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);bord
 footer{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+body{background:#fff!important}
+body *{visibility:hidden}
+.kompak-sheet,.kompak-sheet *{visibility:visible}
+.kompak-sheet{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none;border:none;border-top:6px solid var(--red);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

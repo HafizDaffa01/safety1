@@ -27,6 +27,7 @@
   <button type="button" data-tab="rjp" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg><span>RJP</span></button>
   <button type="button" data-tab="luka" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>Luka</span></button>
   <button type="button" data-tab="obat" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(45 12 12)"/><path d="M9 15l6-6"/></svg><span>Obat</span></button>
+  <button type="button" data-tab="kompak" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6"/></svg><span>KOMPAK</span></button>
 </nav>
 
 <main id="konten">
@@ -126,6 +127,35 @@
       <input id="medQuery" type="search" placeholder="Keluhan / nama obat… cth: demam, batuk, paracetamol" autocomplete="off">
     </div>
     <div id="medResult" aria-live="polite"></div>
+  </section>
+
+  <!-- KOMPAK -->
+  <section data-panel="kompak" aria-labelledby="h-kompak" hidden>
+    <h2 id="h-kompak">Form Serah Terima (KOMPAK)</h2>
+    <p class="sub">catat info penting si korban buat di serahkan ke petugas. Isi dengan bahasa sehari-hari; nggak perlu istilah medis. Tersimpan otomatis di perangkat ini dan bisa dicetak.</p>
+    <form id="kompakForm" class="kompak-sheet">
+      <div class="kompak-head">
+        <div class="kompak-brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+          <div><strong>KOMPAK</strong><span>Form Serah Terima · Safety1 P3K</span></div>
+        </div>
+        <div class="kompak-meta"><span id="kompakTanggal">—</span><span class="kompak-112">112</span></div>
+      </div>
+      <div class="kompak-body">
+        <label class="kompak-row"><span class="kompak-label">K · Apa yang dirasakan korban? Di mana?</span><input name="keluhan" placeholder="Cth: perut terasa sakit sejak tadi pagi" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">O · Obat yang sedang diminum?</span><input name="obat" placeholder="Cth: paracetamol, terakhir jam 7 pagi" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">M · Terakhir makan/minum apa? Jam berapa?</span><input name="makanan" placeholder="Cth: nasi + air putih, jam 12 siang" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">P · Ada penyakit / riwayat sakit?</span><input name="penyakit" placeholder="Cth: asma, diabetes" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">A · Alergi korban?</span><input name="alergi" placeholder="Cth: alergi obat tertentu" autocomplete="off"></label>
+        <label class="kompak-row"><span class="kompak-label">K · Jelaskan singkat kejadiannya?</span><input name="kejadian" placeholder="Cth: jatuh dari tangga jam 8 pagi" autocomplete="off"></label>
+      </div>
+      <p class="kompak-foot">Diserahkan kepada petugas penerima. Bila kondisi memburuk, hubungi 112 dan ikuti instruksi operator.</p>
+    </form>
+    <div class="row">
+      <button type="button" id="printKompak" class="ghost-btn" disabled>Cetak / PDF</button>
+      <button type="button" id="clearKompak" class="ghost-btn">Bersihkan</button>
+      <span id="kompakStatus" class="sub" aria-live="polite"></span>
+    </div>
   </section>
 </main>
 

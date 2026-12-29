@@ -111,6 +111,53 @@ if (typeof document !== "undefined") {
       clearTimeout(medTimer);
       medTimer = setTimeout(() => cariObat($("#medQuery").value), 300);
     });
+
+    // KOMPAK: 6 pertanyaan -> simpan otomatis, cetak aktif saat semua terisi.
+    const form = $("#kompakForm");
+    const readKompak = () => Object.fromEntries(new FormData(form).entries());
+    const renderKompak = () => { $("#kompakTanggal").textContent = new Date().toLocaleString("id-ID"); };
+
+    try { Object.entries(JSON.parse(localStorage.getItem("kompak") || "{}")).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; }); } catch {}
+
+    const kompakLengkap = () => Object.values(readKompak()).every((v) => (v || "").trim().length > 0);
+    function updateCetak() {
+      const siap = kompakLengkap();
+      $("#printKompak").disabled = !siap;
+      $("#kompakStatus").textContent = siap ? "Semua terisi. Tekan Cetak." : "Isi semua pertanyaan untuk mengaktifkan Cetak.";
+    }
+
+    form.addEventListener("input", () => { try { localStorage.setItem("kompak", JSON.stringify(readKompak())); } catch {} renderKompak(); updateCetak(); });
+
+    $("#printKompak").addEventListener("click", () => {
+      if (!kompakLengkap()) return;
+      renderKompak();
+      try { if (typeof window.print === "function") { window.print(); return; } } catch (err) { /* fallback ke popup */ }
+      showKompakFallback(formatKompak(readKompak()));
+    });
+
+    $("#clearKompak").addEventListener("click", () => {
+      form.reset();
+      localStorage.removeItem("kompak");
+      $("#kompakStatus").textContent = "";
+      updateCetak();
+    });
+
+    renderKompak();
+    updateCetak();
+
+    const showKompakFallback = (text) => {
+      const ov = document.createElement("div");
+      ov.className = "kompak-fallback";
+      const box = document.createElement("div");
+      box.innerHTML =
+        "<h3>KETIDAKAN CETAK KOMPAK</h3>" +
+        "<p>Pop-up ini berisi ringkasan KOMPAK sebagai fallback.</p>" +
+        "<pre>" + text.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</pre>" +
+        "<button type=\"button\">Tutup</button>";
+      box.querySelector("button").addEventListener("click", () => ov.remove());
+      ov.appendChild(box);
+      document.body.appendChild(ov);
+    };
   }
 
   async function loadData() {

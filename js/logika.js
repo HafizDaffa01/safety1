@@ -27,11 +27,16 @@ function searchMeds(meds, query) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { evaluateAsnt, detectRedFlag, searchMeds };
+// Form serah terima KOMPAK: 6 pertanyaan -> teks tercetak (K-O-M-P-A-K).
+const KOMPAK_LABELS = [["keluhan","KELUHAN"],["obat","OBAT"],["makanan","MAKANAN"],["penyakit","PENYAKIT"],["alergi","ALERGI"],["kejadian","KEJADIAN"]];
+const formatKompak = (d) => KOMPAK_LABELS.map(([k, l]) => `${l}: ${(d[k] || "").trim() || "-"}`).join("\n");
+
+if (typeof module !== "undefined") module.exports = { evaluateAsnt, detectRedFlag, searchMeds, formatKompak };
 
 // Browser: buat fungsi tersedia global untuk js/dom.js.
 if (typeof document !== "undefined") {
   window.evaluateAsnt = evaluateAsnt;
   window.detectRedFlag = detectRedFlag;
   window.searchMeds = searchMeds;
+  window.formatKompak = formatKompak;
 }
