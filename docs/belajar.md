@@ -43,6 +43,20 @@ Mencocokkan kata kunci pencarian dengan nama obat + daftar `kw` di `data/meds.js
 Semua kata di query harus ada di data obat. Query kosong mengembalikan `[]`.
 Fungsi ini murni (hasil hanya tergantung input), jadi gampang diuji.
 
+### `formatKompak(d)` (Form Serah Terima)
+Memakai tabel `KOMPAK_LABELS` (K-O-M-P-A-K) dan mengubah data form menjadi teks tercetak, contoh:
+
+```
+KELUHAN: perut terasa sakit
+OBAT: paracetamol
+MAKANAN: nasi
+PENYAKIT: -
+ALERGI: -
+KEJADIAN: jatuh dari tangga
+```
+
+Jika sebuah field kosong, diubah jadi `-`. Fungsi ini murni dan dipakai tombol Cetak/PDF.
+
 ## 3. Bagian penting di `js/dom.js`
 
 - **Tab**: setiap tombol `data-tab` menyembunyikan semua `data-panel` kecuali yang namanya sama.
@@ -50,6 +64,20 @@ Fungsi ini murni (hasil hanya tergantung input), jadi gampang diuji.
 - **RJP**: `setInterval(ketuk, 545)` karena 60000 ms ÷ 110 BPM ≈ 545 ms. Tiap ketukan memanggil `beep()` (Web Audio oscillator) dan menyalakan `#beatDot`.
 - **Luka**: checkbox `.redflag` menampilkan peringatan. Tombol luka memilih daftar langkah dari `data/wound.json`. Burn Timer menghitung sisa waktu pakai `Date.now()` supaya tetap akurat walau timer browser tersendat.
 - **ObatPedia**: event `input` memakai `setTimeout` 300 ms (debounce) supaya pencarian tidak jalan tiap huruf. Jika `detectRedFlag` menemukan tanda bahaya, hasil dikunci dan menyuruh hubungi 112.
+
+- **Keamanan red flag di ObatPedia**: deteksi `redflag` lalu kunci hasil obat, tunjukkan peringatan 112. Contoh: ketik "nyeri dada" di search box.
+
+## 4b. Form KOMPAK (Serah Terima)
+
+KOMPAK = 6 pertanyaan bahasa sehari-hari: Keluhan, Obat, Makanan, Penyakit, Alergi, Kejadian. Tujuannya: orang awam tanpa ilmu medis tetap bisa mengisi data penting korban, lalu menyerahkannya ke petugas.
+
+Alur kerjanya di `js/dom.js`:
+
+- **Simpan otomatis**: setiap `input` membungkus nilai form ke `localStorage` (key `kompak`) — kalau laman ditutup, data tidak hilang.
+- **Tombol Cetak/PDF**: aktif hanya jika semua 6 pertanyaan terisi (fungsi `kompakLengkap` di `dom.js`). Saat ditekan, `window.print()` memanggil dialog cetak browser; CSS `@media print` menyembunyikan seluruh halaman kecuali lembar KOMPAK. Kalau pencetakan gagal, ada fallback popup pakai `formatKompak()`.
+- **Bersihkan**: reset form + hapus `localStorage`.
+
+Kenapa 6 pertanyaan? Karena itu yang dibutuhkan petugas penerima untuk melanjutkan penanganan: apa yang dirasakan, obat yang diminum, makanan terakhir, penyakit, alergi, dan kronologi kejadian.
 
 ## 4. Cara menjelaskan di video (1–5 menit)
 
